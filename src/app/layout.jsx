@@ -1,0 +1,91 @@
+import { Manrope } from 'next/font/google';
+import './globals.css';
+import Navbar from '@/components/Navbar';
+import SmoothScroll from '@/components/SmoothScroll';
+import { address } from '@/lib/seo';
+import { answers, site } from '@/data/site';
+
+const sans = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const description =
+  'Shreya Meshram is a UI/UX designer, frontend developer and SEO specialist from Nagpur, Maharashtra. She is the UI/UX Tech Lead at Bizleap. See her work and get in touch.';
+
+export const metadata = {
+  metadataBase: new URL(address),
+  title: { default: 'Shreya Meshram | UI/UX Designer and Frontend Developer', template: '%s | Shreya Meshram' },
+  authors: [{ name: 'Shreya Meshram', url: address }],
+  description,
+  openGraph: {
+    url: '/',
+    siteName: 'Shreya Meshram',
+    title: 'Shreya Meshram | UI/UX, frontend and SEO',
+    description,
+    type: 'website',
+    locale: 'en_IN',
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport = {
+  themeColor: '#000000',
+};
+
+// Tells Google who this site is about, in the format it reads (schema.org).
+const person = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${address}/#person`,
+      name: site.name,
+      url: address,
+      description: answers[0].answer,
+      jobTitle: site.role,
+      email: `mailto:${site.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+      worksFor: { '@type': 'Organization', name: site.company, url: site.companyUrl },
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni, Amravati' },
+      knowsAbout: ['UI/UX design', 'Web design', 'Frontend development', 'React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Search engine optimization'],
+      sameAs: [site.github, site.linkedin].filter(Boolean),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${address}/#website`,
+      name: site.name,
+      url: address,
+      inLanguage: 'en',
+    },
+  ],
+};
+
+// Runs before anything is drawn. The logo screen shows only on the first visit in a tab,
+// not on a refresh or when someone opens a direct link such as /#work.
+const remember = `try {
+  var root = document.documentElement;
+  if (sessionStorage.getItem('seen') || location.hash) root.setAttribute('data-seen', 'load');
+  // After a refresh the Work section waits until it knows which project was on
+  if (/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) root.setAttribute('data-still', '');
+  sessionStorage.setItem('seen', '1');
+} catch (e) {}`;
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: remember }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        <SmoothScroll>
+          <Navbar />
+          <div className="sheet">{children}</div>
+        </SmoothScroll>
+      </body>
+    </html>
+  );
+}

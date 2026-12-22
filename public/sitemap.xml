@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add a new <url> block here for every new blog post. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://shreyameshram.in/</loc></url>
+  <url><loc>https://shreyameshram.in/about</loc></url>
+  <url><loc>https://shreyameshram.in/work</loc></url>
+  <url><loc>https://shreyameshram.in/work/watch-inc</loc></url>
+  <url><loc>https://shreyameshram.in/work/suko</loc></url>
+  <url><loc>https://shreyameshram.in/work/form6</loc></url>
+  <url><loc>https://shreyameshram.in/services</loc></url>
+  <url><loc>https://shreyameshram.in/blog</loc></url>
+  <url><loc>https://shreyameshram.in/blog/building-a-portfolio-with-hands-that-reach</loc></url>
+</urlset>

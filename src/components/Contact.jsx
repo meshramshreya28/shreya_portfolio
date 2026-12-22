@@ -1,0 +1,77 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Logo from './Logo';
+import { site } from '@/data/site';
+
+export default function Contact({ line: withLine = true }) {
+  const [message, setMessage] = useState('');
+  const line = useRef(null);
+
+  // The big line moves sideways as you scroll.
+  useEffect(() => {
+    const text = line.current; // kept here, so it still exists while the page is changing
+    if (!text) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = text.parentElement.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight - box.top) / (window.innerHeight + box.height)));
+      text.style.setProperty('--slide', p.toFixed(4));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setMessage('Email copied');
+    } catch {
+      setMessage(`Copy it by hand: ${site.email}`);
+    }
+    setTimeout(() => setMessage(''), 3000);
+  };
+
+  return (
+    <>
+      {withLine && (
+        <div className="slide" aria-hidden="true">
+          <p ref={line}>
+            Shreya Meshram <em>where human</em> ideas <em>meet</em> clean code
+          </p>
+        </div>
+      )}
+      <footer id="contact" className="contact">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="contact-bloom" src="/silk/bloom.jpg" alt="" loading="lazy" width="1672" height="941" />
+
+        <div className="contact-main">
+          <h2>
+            Let&apos;s build something <em>people find</em>
+          </h2>
+          <a className="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+
+          <div className="contact-row">
+            <button type="button" className="button" onClick={copy}>Copy email</button>
+            {site.linkedin && <a className="text-link" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+            <a className="text-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+            {site.resume && <a className="text-link" href={site.resume} target="_blank" rel="noreferrer">Resume</a>}
+            <span role="status" className="contact-status">{message}</span>
+          </div>
+        </div>
+
+        <div className="contact-end">
+          <Logo className="contact-logo" />
+          <p>© {new Date().getFullYear()} {site.name}<small>Images made with AI</small></p>
+          <a className="text-link" href="#top">Back to top</a>
+        </div>
+      </footer>
+    </>
+  );
+}
