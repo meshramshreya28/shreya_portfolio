@@ -4,26 +4,24 @@ export const aboutPage = {
   title: 'About: UI/UX Tech Lead at Bizleap',
   description: 'Shreya Meshram is the UI/UX Tech Lead at Bizleap. Read how she works across design, frontend and SEO, and how she went from intern to Tech Lead.',
   lead: 'I am the UI/UX Tech Lead at Bizleap, a digital marketing and technology agency in Nagpur. I design websites, build the frontend and plan how people will find them.',
-  parts: [
-    {
-      title: 'Why I do all three',
-      text: [
-        'A design can look right in a picture and still fail once it is built, so I design directly in code and see the real thing from the first day. A fast site can still be invisible on Google. I learned design, code and search together so that nothing gets lost between them.',
-        'When one person understands all three, small decisions get easier. A heading is a design choice, a line of code and something Google reads.',
-      ],
-    },
-    {
-      title: 'How I work',
-      text: [
-        'I start with what the visitor needs to do, then design the shortest way there. I build the important screens early, because problems show up faster in a browser than in a picture.',
-        'I test on slow devices and small screens, and I remove anything that does not help the visitor.',
-      ],
-    },
-    {
-      title: 'What I use',
-      text: ['JavaScript, React, Next.js and Tailwind CSS for the frontend, with GSAP and Lenis for movement and smooth scrolling. Search Console, structured data and Google Business Profile for search. I also use AI tools for images, video and code, and I check their work before it goes live.'],
-    },
+  intro: 'One person who carries your idea from the first sketch to the first visitor. I design in code, build fast websites and make sure people can find them on Google.',
+  facts: [
+    ['Role', 'UI/UX Tech Lead, Bizleap'],
+    ['Based in', 'Nagpur, Maharashtra'],
+    ['Studying', 'B.Tech, G.H. Raisoni College, Amravati (2027)'],
+    ['Built', '14+ websites'],
+    ['Off screen', 'Art and craft, drawing and dance'],
   ],
+  // How I work, in four short steps
+  steps: [
+    { title: 'Collect', text: 'I gather references and pick out the sections and details I love, from sites that do one thing really well.' },
+    { title: 'Imagine', text: 'I mix them with my own ideas and sketch the whole design in my head, so it already has a clear shape before I write a line.' },
+    { title: 'Build', text: 'I design straight in code, so I see the real thing in the browser from day one, with real speed and real motion.' },
+    { title: 'Get found', text: 'Clean structure, fast pages and the right words, so the site does not just look good, it shows up on Google.' },
+  ],
+  why: 'A design can look perfect in a picture and still fail once it is built. A fast site can still be invisible on Google. Doing design, code and search together means nothing gets lost between them.',
+  tools: ['React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Framer Motion', 'Lenis', 'JavaScript', 'Express', 'PostgreSQL', 'Google Search Console', 'PageSpeed Insights', 'Vercel', 'Hostinger', 'Antigravity'],
+
 };
 
 export const workPage = {

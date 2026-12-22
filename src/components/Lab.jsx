@@ -2,12 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const tabs = [
-  { id: 'mesh', label: 'Silk mesh' },
-  { id: 'type', label: 'Type' },
-  { id: 'curve', label: 'Curves' },
-];
-
 function Slider({ label, value, shown = value, onChange, ...range }) {
   return (
     <label className="slider">
@@ -128,89 +122,18 @@ function Mesh() {
   );
 }
 
-function Type() {
-  const [weight, setWeight] = useState(700);
-  const [spacing, setSpacing] = useState(-0.04);
-  const [text, setText] = useState('Type something here');
-
-  return (
-    <>
-      <div className="lab-type">
-        <p style={{ fontWeight: weight, letterSpacing: `${spacing}em` }}>{text || 'Type something here'}</p>
-      </div>
-      <div className="lab-controls">
-        <Slider label="Weight" value={weight} min={200} max={800} step={20} onChange={setWeight} />
-        <Slider
-          label="Letter spacing"
-          value={spacing}
-          shown={`${spacing.toFixed(2)}em`}
-          min={-0.08}
-          max={0.25}
-          step={0.01}
-          onChange={setSpacing}
-        />
-        <label className="slider">
-          <span>Your text</span>
-          <input type="text" value={text} maxLength={60} onChange={(event) => setText(event.target.value)} />
-        </label>
-      </div>
-    </>
-  );
-}
-
-function Curve() {
-  const [x, setX] = useState(3);
-  const [y, setY] = useState(4);
-
-  const ref = useCanvas((ctx, width, height, time) => {
-    const size = Math.min(width, height) * 0.4;
-    for (let layer = 0; layer < 5; layer += 1) {
-      ctx.strokeStyle = layer === 4 ? '#F5F5F3' : `rgba(95, 127, 245, ${0.15 + layer * 0.15})`;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      for (let i = 0; i <= 500; i += 1) {
-        const angle = (i / 500) * Math.PI * 2;
-        ctx.lineTo(
-          width / 2 + size * 1.4 * Math.sin(x * angle + time * 0.008 + layer * 0.07),
-          height / 2 + size * Math.sin(y * angle),
-        );
-      }
-      ctx.stroke();
-    }
-  });
-
-  return (
-    <>
-      <canvas ref={ref} className="lab-canvas" role="img" aria-label="Looping curves drawn from two waves" />
-      <div className="lab-controls">
-        <Slider label="Sideways waves" value={x} min={1} max={9} step={1} onChange={setX} />
-        <Slider label="Upward waves" value={y} min={1} max={9} step={1} onChange={setY} />
-      </div>
-    </>
-  );
-}
-
+// One small experiment: a woven mesh that moves away from your pointer.
 export default function Lab() {
-  const [active, setActive] = useState('mesh');
-
   return (
     <section id="lab" className="lab" aria-labelledby="lab-title">
       <div className="lab-head">
         <h2 id="lab-title">
           The <em>lab</em>
         </h2>
-        <div className="lab-tabs" role="group" aria-label="Choose an experiment">
-          {tabs.map((tab) => (
-            <button key={tab.id} type="button" aria-pressed={active === tab.id} onClick={() => setActive(tab.id)}>
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <p>A small thing I made for fun. Move your pointer over it and watch it pull away.</p>
       </div>
       <div className="lab-stage">
-        {active === 'mesh' && <Mesh />}
-        {active === 'type' && <Type />}
-        {active === 'curve' && <Curve />}
+        <Mesh />
       </div>
     </section>
   );

@@ -1,10 +1,8 @@
 import Hero from '@/components/Hero';
-import Statement from '@/components/Statement';
 import Tunnel from '@/components/Tunnel';
 import About from '@/components/About';
 import Work from '@/components/Work';
-import Profile from '@/components/Profile';
-import Journey from '@/components/Journey';
+import Me from '@/components/Me';
 import Lab from '@/components/Lab';
 import Contact from '@/components/Contact';
 
@@ -18,9 +16,7 @@ export default function Home() {
         <Tunnel />
         <About />
         <Work />
-        <Statement />
-        <Profile />
-        <Journey />
+        <Me />
         <Lab />
       </main>
       <Contact />

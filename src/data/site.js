@@ -60,7 +60,7 @@ export const answers = [
   },
   {
     question: 'What has she worked on?',
-    answer: 'More than 14 websites, including Watch Inc, SUKO and FORM6. Also Jobtidal, a campus placement platform, ResumeBuddy, an AI resume analyser, and Wealthora, a financial planning interface.',
+    answer: 'More than 14 websites, including Watch Inc, ICW by SUKO and FORM6, and client websites like Rajwadi Rajputi Poshak, ASMA and Aiveeno.',
   },
 ];
 
@@ -69,13 +69,13 @@ export const journey = [
     title: 'Web Development Intern',
     place: 'Bizleap',
     when: 'Six months',
-    text: 'Where I started. I built responsive websites for real users and learned how a project moves from idea to launch.',
+    text: 'Where I started. I built responsive websites for real clients and learned how a project moves from a first idea to launch day.',
   },
   {
     title: 'UI/UX Tech Lead',
     place: 'Bizleap',
     when: 'Now',
-    text: 'I lead design and frontend together, so what we design is what gets built, and what we build can be found.',
+    text: 'I lead design and frontend at Bizleap. I have built 14+ websites, including Watch Inc, ICW by SUKO and FORM6, and client sites that rank, like ASMA in the top 3 for stock market classes in Nagpur.',
   },
   {
     title: 'B.Tech, final year',
