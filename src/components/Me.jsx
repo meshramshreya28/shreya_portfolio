@@ -22,6 +22,7 @@ export default function Me() {
                             <span>{step.when}</span>
                             <b>{step.title}</b>
                             <small>{step.place}</small>
+                            {step.result && <em className="me-result">{step.result}</em>}
                         </li>
                     ))}
                 </ol>
@@ -36,6 +37,9 @@ export default function Me() {
                 <p className="me-links">
                     <Link className="text-link" href="/about">More about me</Link>
                     <Link className="text-link" href="/blog">Read my case studies</Link>
+                    {site.resume && (
+                        <a className="text-link" href={site.resume} target="_blank" rel="noopener">Download resume</a>
+                    )}
                 </p>
             </div>
         </section>

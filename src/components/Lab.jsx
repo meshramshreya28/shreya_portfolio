@@ -1,17 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-
-function Slider({ label, value, shown = value, onChange, ...range }) {
-  return (
-    <label className="slider">
-      <span>
-        {label} <output>{shown}</output>
-      </span>
-      <input type="range" value={value} onChange={(event) => onChange(Number(event.target.value))} {...range} />
-    </label>
-  );
-}
+import { useEffect, useRef } from 'react';
 
 // Runs a drawing function on a canvas, only while the canvas is on screen.
 function useCanvas(draw) {
@@ -76,11 +65,11 @@ function useCanvas(draw) {
 }
 
 function Mesh() {
-  const [speed, setSpeed] = useState(4);
-  const [density, setDensity] = useState(36);
+  const speed = 4;
+  const density = 32;
 
   const ref = useCanvas((ctx, width, height, time, mouse) => {
-    const rows = 16;
+    const rows = 10;
     const t = time * speed * 0.005;
     const grid = [];
     for (let r = 0; r <= rows; r += 1) {
@@ -111,18 +100,10 @@ function Mesh() {
     });
   });
 
-  return (
-    <>
-      <canvas ref={ref} className="lab-canvas" role="img" aria-label="A woven mesh that moves away from the pointer" />
-      <div className="lab-controls">
-        <Slider label="Speed" value={speed} min={1} max={12} step={1} onChange={setSpeed} />
-        <Slider label="Density" value={density} min={16} max={56} step={4} onChange={setDensity} />
-      </div>
-    </>
-  );
+  return <canvas ref={ref} className="lab-canvas" role="img" aria-label="A woven mesh by Shreya Meshram that moves away from the pointer" />;
 }
 
-// One small experiment: a woven mesh that moves away from your pointer.
+// One small experiment, kept small: a woven mesh that moves away from your pointer.
 export default function Lab() {
   return (
     <section id="lab" className="lab" aria-labelledby="lab-title">
@@ -130,7 +111,7 @@ export default function Lab() {
         <h2 id="lab-title">
           The <em>lab</em>
         </h2>
-        <p>A small thing I made for fun. Move your pointer over it and watch it pull away.</p>
+        <p>Silk mesh. Move your pointer over it.</p>
       </div>
       <div className="lab-stage">
         <Mesh />

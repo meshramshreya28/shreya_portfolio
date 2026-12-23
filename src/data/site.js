@@ -24,6 +24,28 @@ export const navLinks = [
 // How many websites you have made. Shown large above your skills.
 export const websites = '14+';
 
+// Client logos in the Proof strip. White files in /public/logos. `h` is the logo height
+// (wide wordmarks lower, round badges taller) so they all look the same size.
+export const clients = [
+  { name: 'Bizleap', logo: '/logos/bizleap.webp', w: 769, h: 0.62, url: 'https://bizleap.in' },
+  { name: 'Watch Inc', url: 'https://watch-inc.vercel.app' },
+  { name: 'ICW by SUKO', logo: '/logos/icw.webp', w: 240, h: 1.25, url: 'https://www.indiancorporatewear.com' },
+  { name: 'ASMA, Advait Stock Market Academy', logo: '/logos/asma.webp', w: 131, h: 1.8, url: 'https://asma-rho.vercel.app' },
+  { name: 'FORM6', logo: '/logos/form6.webp', w: 560, h: 0.82, url: 'https://form-6-new.vercel.app' },
+  { name: 'Rajwadi Rajputi Poshak', logo: '/logos/rajwadi.webp', w: 146, h: 1.8, url: 'https://www.rajwadirajputiposhak.com' },
+  { name: 'Aiveeno', logo: '/logos/aiveeno.webp', w: 789, h: 0.62, url: 'https://aiveeno.vercel.app' },
+  { name: 'Arvind Pharmaceuticals', logo: '/logos/arvind.webp', w: 385, h: 1.05, url: 'https://www.arvindpharmaceuticals.com' },
+  { name: 'Binous Academy', logo: '/logos/binous.webp', w: 571, h: 0.85, url: 'https://www.binouslab.com' },
+  { name: 'Danatech Machine Tools', logo: '/logos/danatech.webp', w: 1309, h: 0.6, url: 'https://dana-tech.vercel.app' },
+  // Zenith: the mark is only an icon, so the name is set in type next to it.
+  { name: 'Zenith Universal LLP', logo: '/logos/zenith.webp', w: 191, h: 1.3, word: 'Zenith', url: 'https://zenith-universal-llp-ten.vercel.app' },
+  { name: 'Rachana Physiotherapy Clinic', logo: '/logos/rachana.webp', w: 144, h: 1.6, url: 'https://www.rachanaphysiotherapyclinic.com' },
+  { name: 'Aadi Aarambh', logo: '/logos/aadi.webp', w: 160, h: 1.8, url: 'https://www.aadiaarambh.com' },
+  // A-AI has no logo file: its logo is the name in italic serif type, so it is set in type here.
+  { name: 'A-AI', serif: true, url: 'https://a-ai-new-seven.vercel.app' },
+];
+
+
 export const skills = [
   {
     name: 'Design',
@@ -68,19 +90,22 @@ export const journey = [
   {
     title: 'Web Development Intern',
     place: 'Bizleap',
-    when: 'Six months',
+    when: 'Jun – Dec 2026',
+    result: 'Real client websites, from first idea to launch day',
     text: 'Where I started. I built responsive websites for real clients and learned how a project moves from a first idea to launch day.',
   },
   {
     title: 'UI/UX Tech Lead',
     place: 'Bizleap',
-    when: 'Now',
+    when: 'Since Dec 2026',
+    result: '14+ websites built · ASMA in the top 3 on Google',
     text: 'I lead design and frontend at Bizleap. I have built 14+ websites, including Watch Inc, ICW by SUKO and FORM6, and client sites that rank, like ASMA in the top 3 for stock market classes in Nagpur.',
   },
   {
     title: 'B.Tech, final year',
     place: 'G.H. Raisoni, Amravati',
     when: 'Graduating 2027',
+    result: 'Engineering degree, alongside full-time work',
     text: 'Finishing my engineering degree alongside my work at Bizleap.',
   },
 ];

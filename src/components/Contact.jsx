@@ -16,7 +16,9 @@ export default function Contact({ line: withLine = true }) {
     const update = () => {
       frame = 0;
       const box = text.parentElement.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight - box.top) / (window.innerHeight + box.height)));
+      // Slides while the line crosses the middle of the screen, so the whole sentence can be read.
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - box.top) / (vh * 0.7)));
       text.style.setProperty('--slide', p.toFixed(4));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -43,7 +45,7 @@ export default function Contact({ line: withLine = true }) {
       {withLine && (
         <div className="slide" aria-hidden="true">
           <p ref={line}>
-            Shreya Meshram <em>where human</em> ideas <em>meet</em> clean code
+            Shreya Meshram, <em>design and code</em> that <em>Google</em> finds
           </p>
         </div>
       )}

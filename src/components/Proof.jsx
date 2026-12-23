@@ -1,43 +1,44 @@
-import Link from 'next/link';
-import { projects, websites } from '@/data/site';
+import { clients } from '@/data/site';
 
-// Results, in plain numbers. Only true facts go here.
-const results = [
-    {
-        big: websites,
-        title: 'Websites designed and built',
-        text: 'From launch sites to full online stores, each one designed, coded and set up for search by me.',
-    },
-    {
-        big: 'Top 3',
-        title: 'On Google for a real client',
-        text: 'ASMA (Advait Stock Market Academy) shows in the top 3 for "stock market classes in Nagpur".',
-    },
-    {
-        big: String(projects.length),
-        title: 'Live brands, start to finish',
-        text: `${projects.map((p) => p.title).join(', ')}. Design, frontend and, for the stores, the backend too.`,
-    },
-];
+function Logo({ client }) {
+    const mark = client.logo ? (
+        <span className="logos-mark">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={client.logo} alt={`${client.name} logo`} width={client.w} height="160" loading="lazy" style={{ '--h': client.h }} />
+            {client.word && <span className="logos-word" aria-hidden="true">{client.word}</span>}
+        </span>
+    ) : (
+        <span className={`logos-word ${client.serif ? 'is-serif' : ''}`}>{client.name}</span>
+    );
+    return client.url ? (
+        <a href={client.url} target="_blank" rel="noopener" aria-label={`${client.name}, live website`}>{mark}</a>
+    ) : (
+        <span>{mark}</span>
+    );
+}
 
+// Proof: client logos sliding slowly under one heading.
 export default function Proof() {
     return (
-        <section id="proof" className="proof" aria-labelledby="proof-title">
-            <h2 id="proof-title">
-                Results, <em>not promises</em>
+        <section id="proof" className="results" aria-labelledby="results-title">
+            <h2 id="results-title" className="results-label">
+                Brands I have <em>designed and built</em> for
             </h2>
-            <ul>
-                {results.map((item) => (
-                    <li key={item.title}>
-                        <p className="proof-big">{item.big}</p>
-                        <h3>{item.title}</h3>
-                        <p>{item.text}</p>
-                    </li>
-                ))}
-            </ul>
-            <p className="page-next">
-                <Link className="text-link" href="/work">See all my work</Link>
-            </p>
+
+            <div className="logos">
+                {/* The list runs twice so the slide loops without a gap. The copy is hidden from screen readers. */}
+                <div className="logos-track">
+                    {[0, 1].map((copy) => (
+                        <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                            {clients.map((client) => (
+                                <li key={client.name} inert={copy === 1}>
+                                    <Logo client={client} />
+                                </li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
+            </div>
         </section>
     );
 }

@@ -39,34 +39,96 @@ export const workPage = {
 };
 
 export const servicesPage = {
-  title: 'UI/UX design, frontend and SEO services',
-  description: 'UI/UX design, React and Next.js frontend development, and SEO by Shreya Meshram. One person from first idea to a website people can find.',
-  lead: 'UI/UX design, frontend development and SEO. You can ask me for one of these or all three. Together they cover a website from the first idea to the first visitor.',
+  title: 'UI/UX, Next.js & SEO Services in Nagpur',
+  description: 'UI/UX design, Next.js and React frontend, SEO and website revamps by Shreya Meshram, Nagpur. One person from the first idea to a site people find.',
+  lead: 'UI/UX design, Next.js websites and SEO in Nagpur, by Shreya Meshram.',
   services: [
     {
       id: 'ui-ux-design',
       name: 'UI/UX design',
-      text: 'I plan how your website or app should work, then design the screens. The goal is simple: a new visitor should know what to do without being told.',
-      items: ['User flows and page structure', 'Screens designed in the browser, for phone and desktop', 'A working version to click through before the full build', 'A small design system, so new pages stay consistent'],
+      text: 'I plan how your website should work, then design every screen in the browser. A new visitor should know what to do without being told.',
+      items: ['User flows and page structure', 'Phone and desktop screens', 'A clickable version before the build', 'A small design system'],
+      example: { label: 'Watch Inc', href: '/work/watch-inc' },
+      photo: '/work/watch-inc-hero.webp',
+      focus: '50% 50%',
+      image: '/services/watch-inc-poster.webp',
+      video: '/services/watch-inc.mp4',
     },
     {
       id: 'frontend-development',
       name: 'Frontend development',
-      text: 'I turn the design into a real website with React and Next.js. It matches the design, works on every screen size and stays fast.',
-      items: ['Responsive websites and interfaces', 'Scroll animation with GSAP and Lenis that stays smooth', 'Connection to your APIs', 'Speed and accessibility checks'],
+      text: 'I turn the design into a real website with Next.js and React. It matches the design to the pixel, works on every screen and opens fast.',
+      items: ['Responsive pages', 'Smooth scroll and motion', 'Connection to your APIs', 'Speed and accessibility checks'],
+      example: { label: 'FORM6', href: '/work/form6' },
+      photo: '/work/form6-hero.webp',
+      focus: '70% 60%',
+      shade: 0.42,
+      image: '/services/form6-poster.webp',
+      video: '/services/form6.mp4',
     },
     {
       id: 'seo',
       name: 'SEO',
-      text: 'I make sure Google can read your site and understand who it is for. This starts with clean pages and clear words, not tricks.',
-      items: ['Technical SEO: sitemap, structured data, speed', 'On-page SEO: titles, headings and content', 'Local SEO and Google Business Profile', 'Search Console setup and fixes'],
+      text: 'I make sure Google can read your site and knows who it is for. Clean pages and clear words first, no tricks.',
+      items: ['Technical SEO and structured data', 'Titles, headings and content', 'Local SEO and Google Business Profile', 'Search Console setup'],
+      example: { label: 'ASMA, top 3 on Google in Nagpur', href: '/work' },
+      photo: '/work/asma-photo.webp',
+      focus: '60% 50%',
+      image: '/services/asma-poster.webp',
+      video: '/services/asma.mp4',
+    },
+    {
+      id: 'website-revamp',
+      name: 'Website revamps',
+      text: 'Your site works, but it looks old, feels slow or nobody finds it. I rebuild it without losing what already ranks on Google.',
+      items: ['A review of what to keep and what to fix', 'New design and faster code', 'Old links moved safely', 'Search rankings protected'],
+      example: { label: 'ICW by SUKO', href: '/work/suko' },
+      photo: '/work/suko-hero.webp',
+      focus: '50% 18%',
     },
   ],
   steps: [
-    { title: 'Talk', text: 'You tell me what the website should do for you, and who it is for.' },
-    { title: 'Design', text: 'I share the structure first, then working screens in the browser. You can change direction here at low cost.' },
-    { title: 'Build', text: 'I build it page by page, and you watch it grow on a private link.' },
-    { title: 'Get found', text: 'I set up the search basics, launch the site and check that Google can read it.' },
+    { title: 'Talk', text: 'You tell me what the website should do and who it is for. I ask a lot of questions here.' },
+    { title: 'Plan and design', text: 'I share the page structure, then real screens in the browser. Changing direction is cheap at this stage.' },
+    { title: 'Build', text: 'I build it page by page on a private link, so you watch it grow and give feedback as we go.' },
+    { title: 'Launch and get found', text: 'I set up the search basics, launch the site and check that Google can read every page.' },
+  ],
+  // Written around what people search for: "Shreya Meshram", "UI/UX designer Nagpur",
+  // "frontend developer Nagpur", "website designer Nagpur", "SEO Nagpur", "website redesign".
+  faq: [
+    {
+      q: 'Who is Shreya Meshram?',
+      a: 'Shreya Meshram is a UI/UX designer and frontend developer in Nagpur and the UI/UX Tech Lead at Bizleap. She designs websites, builds them in Next.js and React, and sets them up so Google can find them.',
+    },
+    {
+      q: 'Are you a UI/UX designer in Nagpur?',
+      a: 'Yes. I am a UI/UX designer based in Nagpur. I plan how your website should work and design every screen for phones and laptops, for businesses in Nagpur and beyond.',
+    },
+    {
+      q: 'Do you also work as a frontend developer in Nagpur?',
+      a: 'Yes. Along with design, I work as a frontend developer in Nagpur, building websites in Next.js and React. Because I design and build myself, the website you get looks exactly like the design you approved.',
+    },
+    {
+      q: 'Can you design and build a website for my business in Nagpur?',
+      a: 'Yes. As a website designer in Nagpur, I take your website from the first plan to launch: page structure, design, development and the search setup, all handled by one person.',
+    },
+    {
+      q: 'Do you offer SEO services in Nagpur?',
+      a: 'Yes. I do technical SEO, titles and content structure, structured data, local SEO and Google Business Profile, and Search Console setup. I never promise a ranking position, but ASMA reached the top 3 on Google for "stock market classes in Nagpur".',
+    },
+    {
+      q: 'Can you redesign my website without losing my Google rankings?',
+      a: 'Yes. In a website redesign I first review what to keep and what to fix, then rebuild it with a new design and faster code, and move your old links safely so you keep what already ranks.',
+    },
+    {
+      q: 'How do we start a project?',
+      a: 'Email me what the website should do and who it is for. We talk it through, then I share the page plan before any design begins.',
+    },
+  ],
+  audience: [
+    { title: 'Local businesses', text: 'Shops, clinics and academies in Nagpur and beyond that need to show up when people search nearby.' },
+    { title: 'New brands', text: 'Founders who need a first website that looks premium from day one and is ready for ads and search.' },
+    { title: 'Brands with an old site', text: 'Businesses whose website feels dated, loads slowly or brings no enquiries from Google.' },
   ],
 };
 

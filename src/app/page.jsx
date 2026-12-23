@@ -3,7 +3,7 @@ import Tunnel from '@/components/Tunnel';
 import About from '@/components/About';
 import Work from '@/components/Work';
 import Me from '@/components/Me';
-import Lab from '@/components/Lab';
+import Proof from '@/components/Proof';
 import Contact from '@/components/Contact';
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -17,7 +17,7 @@ export default function Home() {
         <About />
         <Work />
         <Me />
-        <Lab />
+        <Proof />
       </main>
       <Contact />
     </>
