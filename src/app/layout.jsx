@@ -1,3 +1,4 @@
+
 import { Manrope } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -12,7 +13,7 @@ const sans = Manrope({
 });
 
 const description =
-  'Shreya Meshram is a UI/UX designer, frontend developer and SEO specialist from Nagpur, Maharashtra. She is the UI/UX Tech Lead at Bizleap. See her work and get in touch.';
+  'Shreya Meshram is a UI/UX designer, frontend developer and SEO specialist in Nagpur. She is the UI/UX Tech Lead at Bizleap.';
 
 export const metadata = {
   metadataBase: new URL(address),

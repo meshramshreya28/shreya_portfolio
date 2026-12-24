@@ -25,6 +25,9 @@ export default function WorkRow() {
     const strip = useRef(null);
     const big = useRef(null);
     const count = useRef(null);
+    const dialog = useRef(null);
+    const closeButton = useRef(null);
+    const previousFocus = useRef(null);
     const opening = useRef(false);
     const router = useRouter();
     const lenis = useLenis();
@@ -122,11 +125,20 @@ export default function WorkRow() {
         const boxes = fromCards(false);
         big.current.animate([place(boxes[open]), full()], { duration: TIME, easing: EASE, fill: 'both' });
         big.current.querySelector('img').animate([{ transform: boxes.look[open] || 'none' }, { transform: 'none' }], { duration: TIME, easing: EASE, fill: 'both' });
-        const done = setTimeout(() => setBusy(false), TIME);
+        const done = setTimeout(() => {
+            setBusy(false);
+            requestAnimationFrame(() => closeButton.current?.focus());
+        }, TIME);
         return () => clearTimeout(done);
     }, [open, busy]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const show = (index) => { if (!busy) { opening.current = true; setBusy(true); setOpen(index); } };
+    const show = (index) => {
+        if (busy) return;
+        previousFocus.current = document.activeElement;
+        opening.current = true;
+        setBusy(true);
+        setOpen(index);
+    };
 
     const close = () => {
         if (busy || open === null) return;
@@ -134,15 +146,43 @@ export default function WorkRow() {
         const boxes = fromCards(true);
         big.current.querySelector('img').animate([{ transform: 'none' }, { transform: boxes.look[open] || 'none' }], { duration: TIME, easing: EASE, fill: 'both' });
         const animation = big.current.animate([full(), place(boxes[open])], { duration: TIME, easing: EASE, fill: 'both' });
-        animation.onfinish = () => { setOpen(null); setBusy(false); lenis?.start(); };
+        animation.onfinish = () => {
+            setOpen(null);
+            setBusy(false);
+            lenis?.start();
+            requestAnimationFrame(() => previousFocus.current?.focus?.());
+        };
     };
 
     useEffect(() => {
         if (open === null) return undefined;
-        const key = (event) => { if (event.key === 'Escape') close(); };
+        const sheet = document.querySelector('.sheet');
+        sheet?.setAttribute('inert', '');
+        const key = (event) => {
+            if (event.key === 'Escape') {
+                close();
+                return;
+            }
+            if (event.key !== 'Tab' || !dialog.current) return;
+            const focusable = [...dialog.current.querySelectorAll('button:not([disabled]), a[href]')]
+                .filter((element) => !element.hasAttribute('inert') && element.offsetParent !== null);
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
         window.addEventListener('keydown', key);
-        return () => window.removeEventListener('keydown', key);
-    }); // eslint-disable-line react-hooks/exhaustive-deps
+        return () => {
+            window.removeEventListener('keydown', key);
+            sheet?.removeAttribute('inert');
+        };
+    });
 
     const item = open !== null ? items[open] : null;
 
@@ -170,12 +210,12 @@ export default function WorkRow() {
 
             {/* Drawn straight into the page body: the page itself can be moved by the menu, which would carry a fixed layer with it */}
             {item && createPortal(
-                <div className="photos-open" role="dialog" aria-modal="true" aria-label={item.title}>
+                <div ref={dialog} className="photos-open" role="dialog" aria-modal="true" aria-label={item.title}>
                     <div ref={big} className="photos-big">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img key={item.id} src={item.image} alt="" style={{ objectPosition: item.focus }} />
                     </div>
-                    <button type="button" className={`photos-close${busy ? '' : ' is-in'}`} onClick={close}>Close</button>
+                    <button ref={closeButton} type="button" className={`photos-close${busy ? '' : ' is-in'}`} onClick={close}>Close</button>
                     <div className={`photos-words${busy ? '' : ' is-in'}`}>
                         <h2>{item.title}</h2>
                         <div>

@@ -26,7 +26,7 @@ export const aboutPage = {
 
 export const workPage = {
   title: 'Work: UI/UX and frontend projects',
-  description: 'Websites by Shreya Meshram: Watch Inc, a launch site for natural stone watches, ICW by SUKO, a workwear store for women, FORM6, a premium nutrition store, and client websites for Aiveeno, ASMA, Rajwadi Rajputi Poshak, Binous Academy and Arvind Pharmaceuticals.',
+  description: 'UI/UX, frontend and SEO case studies by Shreya Meshram for Watch Inc, ICW by SUKO, FORM6 and brands in Nagpur.',
   lead: 'Websites I have designed and built. The first three come with the full story.',
   // The section under the projects: what every website gets for search
   search: [

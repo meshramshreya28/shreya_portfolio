@@ -9,7 +9,7 @@ export function pageInfo({ title, description, path }) {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | ${site.name}`, description, url: path, siteName: site.name, type: 'website', locale: 'en_IN', images: [{ url: '/share.jpg', width: 1200, height: 630, alt: site.name }] },
+    openGraph: { title: `${title} | ${site.name}`, description, url: path, siteName: site.name, type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: site.name }] },
   };
 }
 

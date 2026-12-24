@@ -76,8 +76,9 @@ export default function Navbar() {
     if (path !== '/') document.documentElement.setAttribute('data-seen', ''); // no logo screen later
     if (leaving.current) settle(null);
     leaving.current = false;
-    setOpen(false);
-  }, [path]);
+    const close = requestAnimationFrame(() => setOpen(false));
+    return () => cancelAnimationFrame(close);
+  }, [path]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { scroller.current = lenis; }, [lenis]);
 
