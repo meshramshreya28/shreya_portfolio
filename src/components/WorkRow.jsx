@@ -221,7 +221,7 @@ export default function WorkRow() {
                         <div>
                             <p>{item.kind}</p>
                             {item.page
-                                ? <button type="button" className="button" onClick={() => router.push(item.page)}>View case study</button>
+                                ? <button type="button" className="button" onClick={() => { lenis?.start(); router.push(item.page); }}>View case study</button>
                                 : <a className="button" href={item.liveUrl} target="_blank" rel="noreferrer">Visit website</a>}
                         </div>
                     </div>

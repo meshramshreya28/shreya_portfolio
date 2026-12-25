@@ -16,9 +16,12 @@ export default function ProcessWords({ steps }) {
         const update = () => {
             frame = 0;
             // works for both layouts: full-screen pin on laptops, a short pin under the top bar on phones
-            const rect = box.current.getBoundingClientRect();
-            const stick = parseFloat(getComputedStyle(pin.current).top) || 0;
-            const run = rect.height - pin.current.offsetHeight;
+            const section = box.current;
+            const pinned = pin.current;
+            if (!section || !pinned) return;
+            const rect = section.getBoundingClientRect();
+            const stick = parseFloat(getComputedStyle(pinned).top) || 0;
+            const run = rect.height - pinned.offsetHeight;
             const p = Math.min(0.9999, Math.max(0, (stick - rect.top) / Math.max(1, run)));
             setProgress(p);
             setActive(Math.floor(p * count));

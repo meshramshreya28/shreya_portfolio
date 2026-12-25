@@ -16,7 +16,9 @@ export default function ServiceZoom({ services }) {
         let frame = 0;
         const update = () => {
             frame = 0;
-            const rect = box.current.getBoundingClientRect();
+            const section = box.current;
+            if (!section) return;
+            const rect = section.getBoundingClientRect();
             const run = rect.height - window.innerHeight;
             // 0 → count across the pinned scroll; each service gets one unit
             const g = Math.min(count, Math.max(0, (-rect.top / Math.max(1, run)) * count));
@@ -50,7 +52,9 @@ export default function ServiceZoom({ services }) {
             const index = ids.indexOf(link.getAttribute('href').slice(1));
             if (index < 0) return;
             event.preventDefault();
-            const rect = box.current.getBoundingClientRect();
+            const section = box.current;
+            if (!section) return;
+            const rect = section.getBoundingClientRect();
             const run = rect.height - window.innerHeight;
             const y = window.scrollY + rect.top + run * ((index + 0.85) / count);
             window.scrollTo({ top: y, behavior: 'smooth' });

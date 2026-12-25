@@ -8,6 +8,7 @@ import { livePosts } from '@/data/posts';
 function Part({ part }) {
   if (part.heading) return <h2>{part.heading}</h2>;
   if (part.list) return <ul>{part.list.map((item) => <li key={item}>{item}</li>)}</ul>;
+  if (part.link) return <p><Link className="text-link" href={part.link.href}>{part.link.label}</Link></p>;
   if (part.table) {
     const [head, ...rows] = part.table;
     return (

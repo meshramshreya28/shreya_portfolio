@@ -32,17 +32,17 @@ export const clients = [
   { name: 'ICW by SUKO', logo: '/logos/icw.webp', w: 240, h: 1.25, url: 'https://www.indiancorporatewear.com' },
   { name: 'ASMA, Advait Stock Market Academy', logo: '/logos/asma.webp', w: 131, h: 1.8, url: 'https://asma-rho.vercel.app' },
   { name: 'FORM6', logo: '/logos/form6.webp', w: 560, h: 0.82, url: 'https://form-6-new.vercel.app' },
-  { name: 'Rajwadi Rajputi Poshak', logo: '/logos/rajwadi.webp', w: 146, h: 1.8, url: 'https://www.rajwadirajputiposhak.com' },
+  { name: 'Rajwadi Rajputi Poshak', logo: '/logos/rajwadi.webp', w: 146, h: 1.8 },
   { name: 'Aiveeno', logo: '/logos/aiveeno.webp', w: 789, h: 0.62, url: 'https://aiveeno.vercel.app' },
-  { name: 'Arvind Pharmaceuticals', logo: '/logos/arvind.webp', w: 385, h: 1.05, url: 'https://www.arvindpharmaceuticals.com' },
-  { name: 'Binous Academy', logo: '/logos/binous.webp', w: 571, h: 0.85, url: 'https://www.binouslab.com' },
-  { name: 'Danatech Machine Tools', logo: '/logos/danatech.webp', w: 1309, h: 0.6, url: 'https://dana-tech.vercel.app' },
+  { name: 'Arvind Pharmaceuticals', logo: '/logos/arvind.webp', w: 385, h: 1.05 },
+  { name: 'Binous Academy', logo: '/logos/binous.webp', w: 571, h: 0.85 },
+  { name: 'Danatech Machine Tools', logo: '/logos/danatech.webp', w: 1309, h: 0.6 },
   // Zenith: the mark is only an icon, so the name is set in type next to it.
-  { name: 'Zenith Universal LLP', logo: '/logos/zenith.webp', w: 191, h: 1.3, word: 'Zenith', url: 'https://zenith-universal-llp-ten.vercel.app' },
-  { name: 'Rachana Physiotherapy Clinic', logo: '/logos/rachana.webp', w: 144, h: 1.6, url: 'https://www.rachanaphysiotherapyclinic.com' },
-  { name: 'Aadi Aarambh', logo: '/logos/aadi.webp', w: 160, h: 1.8, url: 'https://www.aadiaarambh.com' },
+  { name: 'Zenith Universal LLP', logo: '/logos/zenith.webp', w: 191, h: 1.3, word: 'Zenith' },
+  { name: 'Rachana Physiotherapy Clinic', logo: '/logos/rachana.webp', w: 144, h: 1.6 },
+  { name: 'Aadi Aarambh', logo: '/logos/aadi.webp', w: 160, h: 1.8 },
   // A-AI has no logo file: its logo is the name in italic serif type, so it is set in type here.
-  { name: 'A-AI', serif: true, url: 'https://a-ai-new-seven.vercel.app' },
+  { name: 'A-AI', serif: true },
 ];
 
 
@@ -173,41 +173,4 @@ export const clientWork = [
   { id: 'rajwadi', focus: '76% 50%', title: 'Rajwadi Rajputi Poshak', kind: 'Bridal and festive Rajputi wear, Nagpur', image: '/work/rajwadi.webp', liveUrl: 'https://www.rajwadirajputiposhak.com' },
   { id: 'binous', focus: '72% 50%', title: 'Binous Academy', kind: 'Electronics and PCB design programmes', image: '/work/binous.webp', liveUrl: 'https://www.binouslab.com' },
   { id: 'arvind', focus: '60% 50%', title: 'Arvind Pharmaceuticals', kind: 'Medicine sourcing and export', image: '/work/arvind.webp', liveUrl: 'https://www.arvindpharmaceuticals.com' },
-];
-
-// Earlier projects, shown as a short list at the end of the Work page.
-export const moreProjects = [
-  {
-    id: 'jobtidal',
-    title: 'Jobtidal',
-    kind: 'Campus placement platform',
-    role: 'Frontend developer and UI architect',
-    text: 'A placement management system for colleges, covering applicant tracking and interview scheduling.',
-    challenge: 'Show many applicant stages to different hiring teams without confusion.',
-    solution: 'One clear status flow, with search and filters that respond straight away.',
-    tech: ['JavaScript', 'React', 'REST APIs', 'MySQL'],
-    liveUrl: '',
-  },
-  {
-    id: 'resumebuddy',
-    title: 'ResumeBuddy',
-    kind: 'AI resume analyser',
-    role: 'Full stack developer',
-    text: 'Checks a resume the way applicant tracking systems do, then suggests what to improve.',
-    challenge: 'Resumes come in every possible layout, and many PDFs are messy.',
-    solution: 'A step-by-step parser that finds the structure first and scores the content after.',
-    tech: ['Python', 'Flask', 'NLP', 'Tailwind CSS'],
-    liveUrl: '',
-  },
-  {
-    id: 'wealthora',
-    title: 'Wealthora',
-    kind: 'Financial planning interface',
-    role: 'Frontend developer',
-    text: 'A wealth planning tool where people drag a timeline and see their future returns change live.',
-    challenge: 'Update the charts instantly while someone drags a slider.',
-    solution: 'Heavy calculations run apart from the interface, so dragging stays smooth.',
-    tech: ['React', 'Next.js', 'Tailwind CSS'],
-    liveUrl: '',
-  },
 ];
