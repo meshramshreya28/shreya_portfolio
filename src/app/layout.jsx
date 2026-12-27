@@ -1,8 +1,9 @@
-
 import { Manrope } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import SmoothScroll from '@/components/SmoothScroll';
+import EnquiryPanel from '@/components/EnquiryPanel';
+import PageCover from '@/components/PageCover';
 import { address } from '@/lib/seo';
 import { answers, site } from '@/data/site';
 
@@ -17,7 +18,7 @@ const description =
 
 export const metadata = {
   metadataBase: new URL(address),
-  title: { default: 'Shreya Meshram | UI/UX Designer and Frontend Developer', template: '%s | Shreya Meshram' },
+  title: { default: 'Shreya Meshram – UI/UX Designer & Developer, Nagpur', template: '%s | Shreya Meshram' },
   authors: [{ name: 'Shreya Meshram', url: address }],
   description,
   openGraph: {
@@ -49,7 +50,7 @@ const person = {
       email: `mailto:${site.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: site.company, url: site.companyUrl },
-      affiliation: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni, Amravati' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni University, Amravati' },
       knowsAbout: ['UI/UX design', 'Web design', 'Frontend development', 'React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Search engine optimization'],
       sameAs: [site.github, site.linkedin].filter(Boolean),
     },
@@ -85,6 +86,8 @@ export default function RootLayout({ children }) {
         <SmoothScroll>
           <Navbar />
           <div className="sheet">{children}</div>
+          <EnquiryPanel />
+          <PageCover />
         </SmoothScroll>
       </body>
     </html>

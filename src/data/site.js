@@ -5,10 +5,12 @@ export const site = {
   role: 'UI/UX Tech Lead',
   company: 'Bizleap',
   companyUrl: 'https://bizleap.in',
-  email: 'meshramshreya21@gmail.com',
+  email: 'meshramshreya28@gmail.com',
+  // WhatsApp number for the contact form, with the country code and no + or spaces
+  whatsapp: '919284631329',
   github: 'https://github.com/meshramshreya28',
   // Leave these empty to hide the link. Example: 'https://www.linkedin.com/in/your-name'
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/shreya-meshram28',
   resume: '',
 };
 
@@ -69,7 +71,7 @@ export const answers = [
   {
     question: 'Who is Shreya Meshram?',
     answer:
-      'Shreya Meshram is a UI/UX designer and frontend developer from Nagpur, Maharashtra. She is the UI/UX Tech Lead at Bizleap, a digital marketing and technology agency in the same city, and a final-year B.Tech student at G.H. Raisoni, Amravati.',
+      'Shreya Meshram is a UI/UX designer and frontend developer from Nagpur, Maharashtra. She is the UI/UX Tech Lead at Bizleap, a digital marketing and technology agency in the same city, and a final-year B.Tech student at G.H. Raisoni University, Amravati.',
   },
   {
     question: 'What does she do?',
@@ -103,7 +105,7 @@ export const journey = [
   },
   {
     title: 'B.Tech, final year',
-    place: 'G.H. Raisoni, Amravati',
+    place: 'G.H. Raisoni University, Amravati',
     when: 'Graduating 2027',
     result: 'Engineering degree, alongside full-time work',
     text: 'Finishing my engineering degree alongside my work at Bizleap.',

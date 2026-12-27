@@ -1,7 +1,8 @@
 import Contact from './Contact';
 
 // The frame around every page except the home page.
-export default function Page({ title, lead, children, data, headClass }) {
+// `bare` leaves out the standard heading, for a page that draws its own hero (with its own h1).
+export default function Page({ title, lead, children, data, headClass, bare }) {
   return (
     <>
       <main id="top" className="page">
@@ -11,10 +12,12 @@ export default function Page({ title, lead, children, data, headClass }) {
             dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': data }) }}
           />
         )}
-        <header className={`page-head ${headClass || ''}`.trim()}>
-          <h1>{title}</h1>
-          {lead && <p>{lead}</p>}
-        </header>
+        {!bare && (
+          <header className={`page-head ${headClass || ''}`.trim()}>
+            <h1>{title}</h1>
+            {lead && <p>{lead}</p>}
+          </header>
+        )}
         {children}
       </main>
       <Contact line={false} />

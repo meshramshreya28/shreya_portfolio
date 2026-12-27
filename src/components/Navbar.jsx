@@ -182,7 +182,17 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
-        <a className="nav-talk" href="#contact" onClick={(event) => onLink(event, '#contact')}>
+        <a
+          className="nav-talk"
+          href="#contact"
+          onClick={(event) => {
+            // opens the enquiry panel; with the menu open it closes the menu first
+            if (open) { onLink(event, '#contact'); return; }
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            window.dispatchEvent(new Event('open-enquiry'));
+          }}
+        >
           <span><b data-label="Let's talk">Let&apos;s talk</b></span>
         </a>
       </div>

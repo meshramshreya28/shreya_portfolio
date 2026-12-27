@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import Page from './Page';
-import PostList from './PostList';
+import PostMotion from './PostMotion';
 import { address, day, trail } from '@/lib/seo';
-import { livePosts } from '@/data/posts';
+import { anchor, livePosts, readTime } from '@/data/posts';
 
 // One part of a post. Add parts in src/data/posts.js.
 function Part({ part }) {
-  if (part.heading) return <h2>{part.heading}</h2>;
+  if (part.heading) return <h2 id={anchor(part.heading)}>{part.heading}</h2>;
   if (part.list) return <ul>{part.list.map((item) => <li key={item}>{item}</li>)}</ul>;
-  if (part.link) return <p><Link className="text-link" href={part.link.href}>{part.link.label}</Link></p>;
+  if (part.link) return <p className="post-link"><Link className="text-link" href={part.link.href}>{part.link.label}</Link></p>;
   if (part.table) {
     const [head, ...rows] = part.table;
     return (
@@ -34,7 +34,9 @@ function Part({ part }) {
 
 export default function Post({ post }) {
   const path = `/blog/${post.slug}`;
-  const others = livePosts.filter((item) => item.slug !== post.slug).slice(0, 2);
+  const index = livePosts.findIndex((item) => item.slug === post.slug);
+  const next = livePosts.length > 1 ? livePosts[(index + 1) % livePosts.length] : null;
+  const headings = post.parts.filter((part) => part.heading).map((part) => part.heading);
   const data = [
     {
       '@type': 'BlogPosting',
@@ -50,25 +52,54 @@ export default function Post({ post }) {
     },
     trail(['Blog', '/blog'], [post.title, path]),
   ];
+
   return (
-    <Page title={post.title} lead={post.description} data={data}>
+    <Page title={post.title} lead={post.description} data={data} headClass="is-hero is-post">
+      <PostMotion />
       <article className="post">
         <p className="post-meta">
-          By <Link href="/about">Shreya Meshram</Link>, <time dateTime={post.date}>{day(post.date)}</time>
+          <span>{post.kind}</span>
+          <span>{readTime(post)} min read</span>
+          <time dateTime={post.date}>{day(post.date)}</time>
+          <span>By <Link href="/about">Shreya Meshram</Link></span>
         </p>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="post-cover" src={post.image} alt={post.imageAlt} width="1200" height="630" />
-        <div className="post-body">
-          {post.parts.map((part, i) => <Part key={i} part={part} />)}
+
+        <figure className="post-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.image} alt={post.imageAlt} width="1200" height="630" />
+        </figure>
+
+        <div className="post-layout">
+          {headings.length > 1 && (
+            <nav className="post-toc" aria-label="On this page">
+              <p>On this page</p>
+              <ol>
+                {headings.map((heading) => (
+                  <li key={heading}><a href={`#${anchor(heading)}`}>{heading}</a></li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <div className="post-body">
+            {post.parts.map((part, i) => <Part key={i} part={part} />)}
+          </div>
         </div>
       </article>
-      {others.length > 0 && (
-        <section className="post-more" aria-label="More to read">
-          <PostList posts={others} />
-        </section>
+
+      {next && (
+        <Link className="post-next" href={`/blog/${next.slug}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={next.image} alt="" width="1200" height="630" loading="lazy" />
+          <span className="post-next-copy">
+            <small>Next note · {readTime(next)} min read</small>
+            <strong>{next.title}</strong>
+            <span className="text-link">Read it</span>
+          </span>
+        </Link>
       )}
+
       <p className="page-next">
-        <Link className="text-link" href="/blog">All posts</Link>
+        <Link className="text-link" href="/blog">All notes</Link>
         <Link className="text-link" href="/services">Work with me</Link>
       </p>
     </Page>

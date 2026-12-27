@@ -5,23 +5,23 @@ export const aboutPage = {
   description: 'Shreya Meshram is the UI/UX Tech Lead at Bizleap. Read how she works across design, frontend and SEO, and how she went from intern to Tech Lead.',
   lead: 'I am the UI/UX Tech Lead at Bizleap, a digital marketing and technology agency in Nagpur. I design websites, build the frontend and plan how people will find them.',
   intro: 'One person who carries your idea from the first sketch to the first visitor. I design in code, build fast websites and make sure people can find them on Google.',
-  facts: [
-    ['Role', 'UI/UX Tech Lead, Bizleap'],
-    ['Based in', 'Nagpur, Maharashtra'],
-    ['Studying', 'B.Tech, G.H. Raisoni College, Amravati (2027)'],
-    ['Built', '14+ websites'],
-    ['Off screen', 'Art and craft, drawing and dance'],
-  ],
+  off: 'Six months from my first client website to leading design and frontend, while finishing my degree.',
+  offScreen: 'Off screen, I draw, I dance and I make things by hand.',
   // How I work, in four short steps
   steps: [
-    { title: 'Collect', text: 'I gather references and pick out the sections and details I love, from sites that do one thing really well.' },
-    { title: 'Imagine', text: 'I mix them with my own ideas and sketch the whole design in my head, so it already has a clear shape before I write a line.' },
-    { title: 'Build', text: 'I design straight in code, so I see the real thing in the browser from day one, with real speed and real motion.' },
-    { title: 'Get found', text: 'Clean structure, fast pages and the right words, so the site does not just look good, it shows up on Google.' },
+    { title: 'Research', text: 'I study the brief, the audience and the best work in the category, and pull out the patterns, layouts and interactions that solve the same problem well.' },
+    { title: 'Define', text: 'I turn that into a clear direction: information architecture, user flows and a visual language, so every page has one job before any styling starts.' },
+    { title: 'Design in code', text: 'I prototype directly in the browser, so typography, spacing, motion and responsive behaviour are tested on the real product from day one.' },
+    { title: 'Optimise and launch', text: 'Accessibility, Core Web Vitals and technical SEO are checked before launch, so the product performs as well as it looks and is found on Google.' },
   ],
-  why: 'A design can look perfect in a picture and still fail once it is built. A fast site can still be invisible on Google. Doing design, code and search together means nothing gets lost between them.',
-  tools: ['React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Framer Motion', 'Lenis', 'JavaScript', 'Express', 'PostgreSQL', 'Google Search Console', 'PageSpeed Insights', 'Vercel', 'Hostinger', 'Antigravity'],
-
+  why: 'A design can look perfect in a mockup and still fail once it is built. A fast site can still be invisible on Google. Owning design, engineering and search together means no decision gets lost between them.',
+  // Technical expertise, grouped by discipline
+  toolGroups: [
+    { name: 'Frontend engineering', text: 'Component-driven interfaces that are fast, accessible and easy to scale.', tools: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS'] },
+    { name: 'Motion and interaction', text: 'Scroll-led storytelling and micro-interactions that guide attention.', tools: ['GSAP', 'Framer Motion', 'Lenis'] },
+    { name: 'Backend and data', text: 'APIs, admin panels and databases behind real stores and products.', tools: ['Node.js', 'Express', 'PostgreSQL'] },
+    { name: 'Search and performance', text: 'Technical SEO and Core Web Vitals, measured and improved before launch.', tools: ['Google Search Console', 'PageSpeed Insights'] },
+  ],
 };
 
 export const workPage = {
@@ -51,8 +51,6 @@ export const servicesPage = {
       example: { label: 'Watch Inc', href: '/work/watch-inc' },
       photo: '/work/watch-inc-hero.webp',
       focus: '50% 50%',
-      image: '/services/watch-inc-poster.webp',
-      video: '/services/watch-inc.mp4',
     },
     {
       id: 'frontend-development',
@@ -63,8 +61,6 @@ export const servicesPage = {
       photo: '/work/form6-hero.webp',
       focus: '70% 60%',
       shade: 0.42,
-      image: '/services/form6-poster.webp',
-      video: '/services/form6.mp4',
     },
     {
       id: 'seo',
@@ -74,8 +70,6 @@ export const servicesPage = {
       example: { label: 'ASMA, top 3 on Google in Nagpur', href: '/work' },
       photo: '/work/asma-photo.webp',
       focus: '60% 50%',
-      image: '/services/asma-poster.webp',
-      video: '/services/asma.mp4',
     },
     {
       id: 'website-revamp',

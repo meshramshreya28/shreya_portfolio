@@ -33,7 +33,7 @@ export default function Contact({ line: withLine = true }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
-      setMessage('Email copied');
+      setMessage('Email copied ✓');
     } catch {
       setMessage(`Copy it by hand: ${site.email}`);
     }
@@ -57,10 +57,22 @@ export default function Contact({ line: withLine = true }) {
           <h2>
             Let&apos;s build something <em>people find</em>
           </h2>
-          <a className="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+          {/* on laptops a click copies the address (mail apps there are often not set up);
+              on phones it opens the mail app as usual */}
+          <a
+            className="contact-email"
+            href={`mailto:${site.email}`}
+            onClick={(event) => {
+              if (window.matchMedia('(hover: none)').matches) return;
+              event.preventDefault();
+              copy();
+            }}
+          >
+            {site.email}
+          </a>
 
           <div className="contact-row">
-            <button type="button" className="button" onClick={copy}>Copy email</button>
+            <button type="button" className="button is-light" onClick={() => window.dispatchEvent(new Event('open-enquiry'))}>Start a project</button>
             {site.linkedin && <a className="text-link" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
             <a className="text-link" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
             {site.resume && <a className="text-link" href={site.resume} target="_blank" rel="noreferrer">Resume</a>}
@@ -70,7 +82,7 @@ export default function Contact({ line: withLine = true }) {
 
         <div className="contact-end">
           <Logo className="contact-logo" />
-          <p>© {new Date().getFullYear()} {site.name}<small>Images made with AI</small></p>
+          <p>© {new Date().getFullYear()} {site.name}</p>
           <a className="text-link" href="#top">Back to top</a>
         </div>
       </footer>
