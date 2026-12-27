@@ -14,7 +14,7 @@ export const posts = [
     project: 'watch-inc',
     title: 'Watch Inc: one brand, six stones',
     description: 'Why I gave each of Watch Inc’s six stone watches its own scene instead of a product grid, and how the site still feels like one brand.',
-    date: '2026-12-25',
+    date: '2026-12-16',
     image: '/work/watch-inc-hero.webp',
     imageAlt: 'Watch Inc website hero with a watch and a dark editorial layout',
     parts: [
@@ -72,7 +72,7 @@ export const posts = [
     project: 'suko',
     title: 'Shop by moment: designing ICW by SUKO',
     description: 'Why the ICW by SUKO workwear store is organised by moments like Boardroom and After hours, and how it feels like a personal boutique.',
-    date: '2026-12-25',
+    date: '2026-12-18',
     image: '/work/suko-hero.webp',
     imageAlt: 'ICW by SUKO online store with a model in a tailored blazer',
     parts: [
@@ -120,7 +120,7 @@ export const posts = [
     project: '',
     title: 'My Next.js frontend performance checklist',
     description: 'The seven checks I run before every Next.js launch: images, layout shift, JavaScript, animation, responsive layout, SEO basics and real-phone testing.',
-    date: '2026-12-25',
+    date: '2026-12-21',
     image: '/work/form6-hero.webp',
     imageAlt: 'FORM6 homepage showing CORE and PRIME supplement ranges',
     parts: [
@@ -195,7 +195,7 @@ export const posts = [
     project: '',
     title: 'Local SEO checklist for a Nagpur business',
     description: 'An eight-step local SEO checklist for Nagpur businesses: Google Business Profile, consistent details, service pages, reviews and what to measure.',
-    date: '2026-12-25',
+    date: '2026-12-23',
     image: '/work/asma-photo.webp',
     imageAlt: 'A dark website screen used for a local business SEO case study',
     parts: [
@@ -318,7 +318,7 @@ export const posts = [
     project: '',
     title: 'From web intern to UI/UX Tech Lead',
     description: 'How I went from web development intern to UI/UX Tech Lead at Bizleap in six months, and what changed in how I design, build and think about search.',
-    date: '2026-12-25',
+    date: '2026-12-27',
     image: '/work/aiveeno-photo.webp',
     imageAlt: 'A technology team working beside a server rack',
     parts: [
@@ -367,7 +367,8 @@ export const posts = [
   },
 ];
 
-export const livePosts = posts.filter((post) => !post.draft);
+// newest first, by date
+export const livePosts = posts.filter((post) => !post.draft).sort((a, b) => b.date.localeCompare(a.date));
 
 // Reading time in minutes, at about 200 words a minute.
 export const readTime = (post) => {
