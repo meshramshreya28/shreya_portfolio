@@ -4990,10 +4990,6 @@ html[data-shown] header {
   line-height: 1.5;
 }
 
-.ab-ways li .ab-place {
-  margin-top: 8px;
-  color: var(--soft);
-}
 
 .ab-tools {
   padding: var(--space) 0 0;
