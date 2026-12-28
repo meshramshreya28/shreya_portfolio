@@ -180,9 +180,9 @@ export const projects = [
 
 // Client websites, shown in the row on the Work page. A click opens the live site.
 export const clientWork = [
-  { id: 'aiveeno', focus: '24% 50%', title: 'Aiveeno', kind: 'AI transformation and cloud consultancy', image: '/work/aiveeno.webp', liveUrl: 'https://aiveeno.vercel.app' },
-  { id: 'asma', focus: '74% 50%', title: 'ASMA', kind: 'Stock market training academy', image: '/work/asma.webp', liveUrl: 'https://asma-rho.vercel.app' },
-  { id: 'rajwadi', focus: '76% 50%', title: 'Rajwadi Rajputi Poshak', kind: 'Bridal and festive Rajputi wear, Nagpur', image: '/work/rajwadi.webp', liveUrl: 'https://www.rajwadirajputiposhak.com' },
+  { id: 'aiveeno', focus: '24% 50%', title: 'Aiveeno', kind: 'AI transformation and cloud consultancy', image: '/work/aiveeno-photo.webp', liveUrl: 'https://aiveeno.vercel.app' },
+  { id: 'asma', focus: '74% 50%', title: 'ASMA', kind: 'Stock market training academy', image: '/work/asma-photo.webp', liveUrl: 'https://asma-rho.vercel.app' },
+  { id: 'rajwadi', focus: '76% 50%', title: 'Rajwadi Rajputi Poshak', kind: 'Bridal and festive Rajputi wear, Nagpur', image: '/work/rajwadi-photo.webp', liveUrl: 'https://www.rajwadirajputiposhak.com' },
   { id: 'binous', focus: '72% 50%', title: 'Binous Academy', kind: 'Electronics and PCB design programmes', image: '/work/binous.webp', liveUrl: 'https://www.binouslab.com' },
   { id: 'arvind', focus: '60% 50%', title: 'Arvind Pharmaceuticals', kind: 'Medicine sourcing and export', image: '/work/arvind.webp', liveUrl: 'https://www.arvindpharmaceuticals.com' },
 ];
