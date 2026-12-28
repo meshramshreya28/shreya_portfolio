@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import useStepScroll from './useStepScroll';
 
 const words = ['Design', 'Engineering', 'Search'];
 const CALM = 0.0024; // speed while a word is showing
-const JUMP = 0.26; // speed when the word changes
+const JUMP = 0.3; // speed when the word changes
 
 const vertexCode = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
 
@@ -88,6 +89,17 @@ export default function Tunnel() {
   const canvas = useRef(null);
   const [active, setActive] = useState(0);
 
+  // One scroll, one word: Design, Engineering and Search always come one after another,
+  // however fast someone scrolls. Design stops as soon as the tunnel fills the screen,
+  // Engineering in the middle, Search at the end, so the next scroll after Search moves on.
+  useStepScroll(() => {
+    const root = section.current;
+    if (!root) return [window.scrollY];
+    const top = root.getBoundingClientRect().top + window.scrollY;
+    const room = Math.max(1, root.offsetHeight - window.innerHeight);
+    return words.map((_, i) => Math.round(top + (room * i) / (words.length - 1)));
+  });
+
   useEffect(() => {
     const root = section.current;
     const board = canvas.current;
@@ -103,7 +115,7 @@ export default function Tunnel() {
     let slow = 0;
     let travel = 0;
     let light = reduced ? 1 : 0;
-    let paint = () => {};
+    let paint = () => { };
 
     if (gl) {
       const program = gl.createProgram();
@@ -184,9 +196,9 @@ export default function Tunnel() {
         word = next;
         setActive(next);
       }
-      // The jump eases in, then glides to a stop
-      push *= 0.92 ** pace;
-      speed += (CALM + push - speed) * (1 - 0.72 ** pace);
+      // The jump builds up softly, then glides to a stop
+      push *= 0.955 ** pace;
+      speed += (CALM + push - speed) * (1 - 0.88 ** pace);
       travel = (travel + speed * pace) % 120; // 100 whole loops
       if (!reduced) paint();
       frame = requestAnimationFrame(tick);
