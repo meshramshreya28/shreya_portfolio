@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useLenis } from 'lenis/react';
 import { Compare, Lines, Search } from './proofs';
 import { skills, websites } from '@/data/site';
 
@@ -9,11 +10,162 @@ const clamp = (n) => Math.min(1, Math.max(0, n));
 const LINES = 4.5; // seconds the lines stay before the real hand comes back
 const CYCLE = LINES + 4.5;
 const wide = '(min-width: 821px) and (orientation: landscape)';
+const STEP = 1; // seconds for the page to move from one skill to the next
+const REST = 450; // milliseconds after arriving before the next scroll counts
 
 export default function About() {
   const section = useRef(null);
   const count = useRef(null);
   const [typed, setTyped] = useState(1);
+  const lenis = useLenis();
+  const smooth = useRef(null);
+
+  useEffect(() => { smooth.current = lenis; }, [lenis]);
+
+  // Wide screens: the three skills come one after another, however fast someone scrolls.
+  // The page stops at Design, then each scroll or swipe moves exactly one skill
+  // (Design, Code, Search). After Search (or before Design, going up) the page scrolls on as usual.
+  // Phones and upright screens show the skills one under the other, so they scroll normally.
+  useEffect(() => {
+    const root = section.current;
+    const html = document.documentElement;
+    const layout = window.matchMedia(wide);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let moving = false; // the page is gliding to a skill
+    let freeAt = 0; // from this moment a scroll counts again
+    let doneAt = 0;
+    let queued = 0; // a scroll made while gliding: played once the glide ends
+    let wheelAt = -Infinity;
+    let wheelSize = 0;
+    let handAt = -Infinity; // last time a wheel or finger moved the page
+    let lastY = window.scrollY;
+    let finger = null;
+
+    // The scroll position where each word rests in the middle, next to its window
+    const stops = () => [...root.querySelectorAll('.skill-text')].map((text) => {
+      const cell = text.parentElement;
+      const top = cell.getBoundingClientRect().top + window.scrollY;
+      const middle = window.innerHeight / 2 - text.offsetHeight / 2 + 14; // same as --middle in the CSS
+      return Math.round(top - middle + (cell.offsetHeight - text.offsetHeight) / 2);
+    });
+    const nearest = (list, y) => list.reduce((best, stop, i) => (Math.abs(stop - y) < Math.abs(list[best] - y) ? i : best), 0);
+    const on = () => layout.matches && !reduced && !html.hasAttribute('data-menu') && !html.hasAttribute('data-opening');
+    const stop = (event) => { if (event.cancelable) event.preventDefault(); event.stopImmediatePropagation(); };
+
+    const arrived = () => {
+      clearTimeout(doneAt);
+      moving = false;
+      freeAt = performance.now() + REST;
+      const step = queued;
+      queued = 0;
+      if (step) setTimeout(() => move(step), REST);
+    };
+    const go = (i) => {
+      const y = stops()[i];
+      moving = true;
+      queued = 0;
+      clearTimeout(doneAt);
+      if (smooth.current) {
+        smooth.current.scrollTo(y, { duration: STEP, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), force: true, onComplete: arrived });
+      } else {
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+      doneAt = setTimeout(arrived, STEP * 1000 + 150); // in case the glide is cut short
+    };
+    // One step from where the page is now; null when that leaves the section
+    const move = (way) => {
+      const list = stops();
+      const next = nearest(list, window.scrollY) + way;
+      if (next < 0 || next >= list.length) return false;
+      go(next);
+      return true;
+    };
+    const inside = (list, y) => y >= list[0] - 2 && y <= list[list.length - 1] + 2;
+
+    const onWheel = (event) => {
+      if (!on() || event.ctrlKey || !event.deltaY) return;
+      const now = performance.now();
+      handAt = now;
+      const size = Math.abs(event.deltaY);
+      const gap = event.timeStamp - wheelAt;
+      const before = wheelSize;
+      wheelAt = event.timeStamp;
+      wheelSize = size;
+      const way = Math.sign(event.deltaY);
+      // A trackpad keeps sending weaker and weaker events after the fingers stop. Those are not a new scroll.
+      // A mouse wheel turned without stopping sends equal clicks: after a moment, they count again.
+      const fresh = gap > 160 || (size > 12 && size > before * 1.4) || (size >= 50 && size === before && now - freeAt > 600);
+      if (moving) {
+        stop(event);
+        if (gap > 160) queued = way;
+        return;
+      }
+      const list = stops();
+      const y = window.scrollY;
+      if (!inside(list, y)) {
+        // Coming in: stop at the first skill (or the last, coming up), however strong the scroll
+        const target = (smooth.current ? smooth.current.targetScroll : y) + event.deltaY;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (way > 0 && y < first - 2 && target >= first) { stop(event); go(0); }
+        else if (way < 0 && y > last + 2 && target <= last) { stop(event); go(list.length - 1); }
+        return;
+      }
+      if (now < freeAt || !fresh) { stop(event); return; } // still running out: it must not skip a skill
+      const next = nearest(list, y) + way;
+      if (next < 0 || next >= list.length) return; // past Search or before Design: scroll on
+      stop(event);
+      go(next);
+    };
+
+    const onTouchStart = (event) => {
+      finger = event.touches.length === 1 ? { y: event.touches[0].clientY, done: false } : null;
+    };
+    const onTouchMove = (event) => {
+      if (!finger || !on()) return;
+      handAt = performance.now();
+      const list = stops();
+      if (!inside(list, window.scrollY)) return;
+      const moved = finger.y - event.touches[0].clientY;
+      const way = Math.sign(moved);
+      const next = nearest(list, window.scrollY) + way;
+      if (!moving && !finger.done && (next < 0 || next >= list.length)) { finger = null; return; } // let the page go
+      stop(event);
+      if (moving || finger.done || Math.abs(moved) < 36 || performance.now() < freeAt) return;
+      finger.done = true;
+      go(next);
+    };
+    const onTouchEnd = () => { finger = null; };
+
+    // Safety net for a fast flick or a phone-like glide that still runs past the first or last skill
+    const onScroll = () => {
+      const y = window.scrollY;
+      const from = lastY;
+      lastY = y;
+      if (!on() || moving || performance.now() - handAt > 1500) return;
+      const list = stops();
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (from < first - 2 && y > first + 2) go(0);
+      else if (from > last + 2 && y < last - 2) go(list.length - 1);
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(doneAt);
+      window.removeEventListener('wheel', onWheel, { capture: true });
+      window.removeEventListener('touchstart', onTouchStart, { capture: true });
+      window.removeEventListener('touchmove', onTouchMove, { capture: true });
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const rows = [...section.current.querySelectorAll('.skill')];
