@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useRef } from 'react';
+import { preload } from 'react-dom';
 
 // Every hand has two files in /public/hands:
 //   ...-hand.webp  a few large pictures of the hand, from reaching to relaxed
@@ -66,7 +67,12 @@ void main() {
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const ease = (value) => value * value * (3 - 2 * value);
 
+// Start downloading the hand pictures with the page itself, not after the scripts load,
+// so the hands arrive before people start scrolling.
+const handFiles = ['human-hand', 'human-move', 'robot-hand', 'robot-move'];
+
 export default function Hero() {
+  handFiles.forEach((file) => preload(`/hands/${file}.webp`, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'high' }));
   const section = useRef(null);
   const canvas = useRef(null);
   const light = useRef(null);
