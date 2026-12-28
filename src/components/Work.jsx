@@ -68,7 +68,7 @@ export default function Work() {
           ))}
         </ul>
 
-        <Link className="work-view" href={path} onClick={open} aria-label={`View ${project.title}`}>View</Link>
+        <Link className="work-view" href={path} onClick={open} data-own-move aria-label={`View ${project.title}`}>View</Link>
 
         <h2 id="work-title">Selected work</h2>
         <Link className="text-link" href="/work">See all work</Link>

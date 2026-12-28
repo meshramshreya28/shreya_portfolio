@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { openNote } from '@/lib/openNote';
 import { readTime } from '@/data/posts';
 
 // The blog as a notepad. The section pins and the posts lie on top of each other like pages.
@@ -11,6 +13,16 @@ import { readTime } from '@/data/posts';
 const pad = (n) => String(n).padStart(2, '0');
 
 export default function BlogNotepad({ posts }) {
+    const router = useRouter();
+    // Opening a post: its picture grows to fill the screen (see src/lib/openNote.js)
+    const openPost = (event, post) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return; // a new tab, if the visitor wants one
+        const photo = event.currentTarget.closest('article')?.querySelector('.pad-photo');
+        if (!photo) return;
+        event.preventDefault();
+        const path = `/blog/${post.slug}`;
+        openNote(post.image, photo.getBoundingClientRect(), path, () => router.push(path));
+    };
     const box = useRef(null);
     const pages = useRef([]);
     const pinBox = useRef(null);
@@ -80,7 +92,7 @@ export default function BlogNotepad({ posts }) {
                                     <span>({pad(index + 1)})</span>
                                 </p>
                                 <h3>
-                                    <Link href={`/blog/${post.slug}`} tabIndex={index === active ? 0 : -1}>{post.title}</Link>
+                                    <Link href={`/blog/${post.slug}`} tabIndex={index === active ? 0 : -1} onClick={(event) => openPost(event, post)} data-own-move>{post.title}</Link>
                                 </h3>
                                 <p className="pad-text">{post.description}</p>
                                 <span className="pad-read text-link" aria-hidden="true">Read the note</span>

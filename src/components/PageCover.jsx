@@ -29,6 +29,7 @@ export default function PageCover() {
             if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             const link = event.target.closest('a[href]');
             if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+            if (link.hasAttribute('data-own-move')) return; // project links open with their own growing picture
             const url = new URL(link.href, window.location.href);
             if (url.origin !== window.location.origin) return;
             if (url.pathname === window.location.pathname) return; // same page, maybe a #section

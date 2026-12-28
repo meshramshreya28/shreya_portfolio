@@ -5392,3 +5392,17 @@ html[data-shown] header {
   transform: translateY(-14px);
   transition: opacity 0.2s, transform 0.3s;
 }
+
+/* Opening a blog post: the card's picture grows to fill the screen (src/lib/openNote.js) */
+.note-open {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+}
+
+.note-open img {
+  position: absolute;
+  object-fit: cover;
+  will-change: top, left, width, height;
+}

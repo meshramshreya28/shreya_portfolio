@@ -26,7 +26,7 @@ export default function NextProject({ project }) {
     };
 
     return (
-        <Link className="story-next" href={path} onClick={open}>
+        <Link className="story-next" href={path} onClick={open} data-own-move>
             <span className="story-next-words">
                 <small>Next project</small>
                 <strong>{project.title}</strong>

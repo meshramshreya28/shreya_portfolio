@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Page from './Page';
 import PostMotion from './PostMotion';
+import NextNote from './NextNote';
 import { address, day, trail } from '@/lib/seo';
 import { anchor, livePosts, readTime } from '@/data/posts';
 
@@ -87,15 +88,13 @@ export default function Post({ post }) {
       </article>
 
       {next && (
-        <Link className="post-next" href={`/blog/${next.slug}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={next.image} alt="" width="1200" height="630" loading="lazy" />
+        <NextNote href={`/blog/${next.slug}`} image={next.image}>
           <span className="post-next-copy">
             <small>Next note · {readTime(next)} min read</small>
             <strong>{next.title}</strong>
             <span className="text-link">Read it</span>
           </span>
-        </Link>
+        </NextNote>
       )}
 
       <p className="page-next">
