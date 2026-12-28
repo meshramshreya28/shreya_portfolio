@@ -1,0 +1,395 @@
+/* ---------- Project pages ---------- */
+/* The picture that grows from the small window (see lib/open.js). It ends exactly where .story-hero begins. */
+.opening {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+}
+
+.opening>div,
+.story-hero {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.opening>div {
+  position: relative;
+}
+
+.opening img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.story-hero {
+  position: relative;
+  background: #05070f;
+}
+
+.story-hero>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(2 3 9 / 0.55), transparent 24%, transparent 48%, rgb(2 3 9 / 0.88));
+  animation: work-in 0.8s ease;
+}
+
+.story-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--gutter) clamp(26px, 5vh, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px 40px;
+}
+
+.story-title h1,
+.story-title b {
+  display: block;
+  font-weight: 500;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  font-size: clamp(3.2rem, 11vw, 13rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.story-title p {
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: clamp(1.05rem, 1.5vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+
+.story-title span {
+  display: block;
+  animation: story-up 1.1s 0.15s var(--slow) both;
+}
+
+.story-title p span {
+  animation-delay: 0.3s;
+}
+
+.story-title .button {
+  border-color: #fff;
+  background: #fff;
+  color: #05070f;
+  animation: work-in 0.7s 0.55s ease both;
+}
+
+@media (hover: hover) {
+  .story-title .button:hover {
+    background: transparent;
+    color: #fff;
+  }
+}
+
+.is-there .story-title span,
+.is-there .button,
+.story-hero.is-there::after {
+  animation: none;
+}
+
+/* The same shade as on the page, and the name that rises while the window is still growing */
+.opening>div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(2 3 9 / 0.55), transparent 24%, transparent 48%, rgb(2 3 9 / 0.88));
+  animation: work-in 0.6s 0.45s ease both;
+}
+
+.opening .story-title span {
+  animation-delay: 0.6s;
+}
+
+.opening .story-title p span {
+  animation-delay: 0.75s;
+}
+
+@keyframes story-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+.story-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 40px 7vw;
+  padding: var(--space) var(--gutter);
+}
+
+.story-start h2 {
+  font-size: clamp(2rem, 4.1vw, 5rem);
+  line-height: 1.08;
+}
+
+.story-start p {
+  font-size: clamp(1.1rem, 1.35vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.story-start dl {
+  margin-top: 34px;
+}
+
+.story-start dl>div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.story-start dt {
+  color: var(--text);
+}
+
+.story-screen {
+  padding: 0 var(--gutter);
+}
+
+.story-screen img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(12px, 1.3vw, 24px);
+}
+
+.story-built {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: 34px 4vw;
+  padding: var(--space) var(--gutter);
+}
+
+.story-built li {
+  padding: clamp(18px, 1.7vw, 30px) 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.2rem, 1.95vw, 2.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+/* One full screen that rests for a while: heading, picture, name and the row of names are always seen together */
+.choices {
+  height: calc(100vh + 40vh);
+}
+
+.choices-screen {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #05070f;
+}
+
+.choices-picture {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.choices-picture.is-before {
+  visibility: visible;
+}
+
+.choices-picture.is-on {
+  z-index: 1;
+  visibility: visible;
+}
+
+.choices-picture.is-moving {
+  animation: choice 1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@keyframes choice {
+  from {
+    clip-path: polygon(0 0, 0 0, -8% 100%, 0 100%);
+  }
+
+  to {
+    clip-path: polygon(0 0, 108% 0, 100% 100%, 0 100%);
+  }
+}
+
+.choices-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A soft shade on the left and at the bottom, only where the words are */
+.choices-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(2 3 9 / 0.62), transparent 44%), linear-gradient(transparent 62%, rgb(2 3 9 / 0.78));
+  pointer-events: none;
+}
+
+.choices-words,
+.choices-name,
+.choices-row {
+  position: absolute;
+  z-index: 2;
+}
+
+.choices-words {
+  left: var(--gutter);
+  top: clamp(104px, 15vh, 150px);
+  max-width: min(34vw, 560px);
+}
+
+.choices-words h2 {
+  font-size: clamp(1.7rem, 2.7vw, 3.4rem);
+  line-height: 1.06;
+}
+
+.choices-words p {
+  margin-top: 12px;
+  color: #d5d9e8;
+  font-size: clamp(1rem, 1.15vw, 1.35rem);
+}
+
+.choices-name {
+  left: var(--gutter);
+  bottom: clamp(92px, 13.5vh, 130px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4em;
+  overflow: hidden;
+  font-size: clamp(2.8rem, 7vw, 8.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+
+.choices-name span {
+  animation: story-up 0.9s 0.3s var(--slow) both;
+}
+
+.choices-name small {
+  font-size: clamp(1rem, 1.5vw, 1.7rem);
+  letter-spacing: -0.02em;
+  animation: work-in 0.6s 0.7s ease both;
+}
+
+.choices-row {
+  left: 0;
+  right: 0;
+  bottom: clamp(16px, 2.6vh, 28px);
+  display: flex;
+  gap: clamp(14px, 1vw, 18px);
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.choices-row button {
+  position: relative;
+  flex: 1;
+  min-width: max-content;
+  min-height: 48px;
+  padding: 12px 0;
+  text-align: left;
+  color: #d5d9e8;
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+
+.choices-row button::before,
+.choices-row button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 0.34);
+}
+
+.choices-row button::after {
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.8s var(--slow);
+}
+
+.choices-row button[aria-pressed="true"],
+.choices-row button:hover {
+  color: #fff;
+}
+
+.choices-row button[aria-pressed="true"]::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.story-pair {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(10px, 1.3vw, 24px);
+  padding: var(--space) var(--gutter) 0;
+}
+
+.story-pair img {
+  width: 100%;
+  height: clamp(260px, 44vw, 860px);
+  object-fit: cover;
+  border-radius: clamp(12px, 1.3vw, 24px);
+}
+
+.story-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 30px 4vw;
+  margin: var(--space) var(--gutter);
+  padding-top: clamp(34px, 4vw, 70px);
+  border-top: 1px solid var(--line);
+}
+
+.story-next small {
+  display: block;
+  color: var(--text);
+  font-size: clamp(1rem, 1.3vw, 1.5rem);
+}
+
+.story-next strong {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(3rem, 9.4vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.story-next img {
+  justify-self: end;
+  width: min(100%, 22vw);
+  min-width: 190px;
+  height: auto;
+  transition: scale 0.9s var(--slow);
+}
+
+@media (hover: hover) {
+  .story-next:hover img {
+    scale: 1.04;
+  }
+}

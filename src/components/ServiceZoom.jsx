@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { responsive } from '@/lib/images';
 
 // Services as a scroll zoom. The section pins; for each service a project photo grows from a small
 // card in the middle of the screen to full screen, with the service name in huge type over it.
@@ -79,7 +80,7 @@ export default function ServiceZoom({ services }) {
                         >
                             <div className="zoom-frame">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={service.photo} alt={`${project}, a website by Shreya Meshram`} loading={index === 0 ? 'eager' : 'lazy'} style={{ objectPosition: service.focus }} />
+                                <img {...responsive(service.photo)} src={service.photo} alt={`${project}, a website by Shreya Meshram`} loading={index === 0 ? 'eager' : 'lazy'} style={{ objectPosition: service.focus }} />
                             </div>
                             <div className="zoom-copy">
                                 <span className="zoom-num">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>

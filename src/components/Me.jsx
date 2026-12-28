@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { answers, journey, site } from '@/data/site';
+import { responsive } from '@/lib/images';
 
 // Home page: who Shreya is, in one section. The photo sits on the left, facing the words.
 // All the questions and answers stay on the page, so Google can read who she is.
@@ -10,7 +11,7 @@ export default function Me() {
             {/* The photo stays in place while the words on the right scroll past */}
             <div className="me-side">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="me-photo" src="/about/shreya-meshram-dark.webp" alt={`${site.name}, UI/UX Tech Lead at Bizleap, Nagpur`} width="920" height="941" loading="lazy" />
+                <img className="me-photo" {...responsive('/about/shreya-meshram-dark.webp', '(max-width: 820px) 100vw, 700px')} src="/about/shreya-meshram-dark.webp" alt={`${site.name}, UI/UX Tech Lead at Bizleap, Nagpur`} width="920" height="941" loading="lazy" />
             </div>
             <div className="me-text">
                 <h2 id="me-title">Who is <em>{site.name}?</em></h2>

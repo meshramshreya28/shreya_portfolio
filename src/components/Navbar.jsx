@@ -8,6 +8,7 @@ import Logo from './Logo';
 import MenuClock from './MenuClock';
 import { navLinks, site } from '@/data/site';
 import { livePosts } from '@/data/posts';
+import { responsive } from '@/lib/images';
 
 // Each link shows its own picture: public/menu/home.webp, about.webp and so on.
 // Contact shows a live clock instead (MenuClock.jsx), and Blog also shows the newest title.
@@ -206,7 +207,7 @@ export default function Navbar() {
                 {link.label === 'Contact'
                   ? <MenuClock running={open && i === shown} />
                   // eslint-disable-next-line @next/next/no-img-element
-                  : <img src={picture(link)} alt="" />}
+                  : <img {...responsive(picture(link))} src={picture(link)} alt="" />}
                 {link.label === 'Blog' && livePosts[0] && (
                   <p className="menu-latest"><small>Latest case study</small>{livePosts[0].title}</p>
                 )}

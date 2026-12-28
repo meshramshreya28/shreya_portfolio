@@ -1,0 +1,23 @@
+/* ---------- Blog index ---------- */
+
+/* ---------- Blog: editorial case-study index ---------- */
+
+/* ---------- Not found ---------- */
+.not-found {
+  min-height: 36vh;
+  padding: clamp(40px, 6vw, 90px) 0 var(--space);
+  border-top: 1px solid var(--line);
+}
+
+.not-found>p {
+  color: var(--text);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 28px;
+}

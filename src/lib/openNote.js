@@ -1,5 +1,7 @@
 // Opens a blog post: the card's picture grows from where it sits until it fills the screen,
 // the post loads underneath, then the picture fades away. Same feeling as opening a project.
+import { setResponsive } from './images';
+
 const TIME = 1000;
 const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
 let cover = null;
@@ -21,7 +23,7 @@ export function openNote(src, from, path, go) {
     cover = document.createElement('div');
     cover.className = 'note-open';
     const image = new Image();
-    image.src = src;
+    setResponsive(image, src);
     image.alt = '';
     cover.append(image);
     ['wheel', 'touchmove'].forEach((name) => cover.addEventListener(name, (event) => { event.preventDefault(); event.stopPropagation(); }, { passive: false }));

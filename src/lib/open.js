@@ -2,6 +2,7 @@
 // The picture lives outside the pages, so it stays while the page changes.
 import { projects } from '@/data/site';
 import { stories } from '@/data/stories';
+import { setResponsive } from './images';
 
 const TIME = 1050;
 let cover = null;
@@ -24,7 +25,7 @@ export function openProject(id, from, go, part) {
     cover.className = 'opening';
     const box = document.createElement('div');
     const image = new Image();
-    image.src = hero.src;
+    setResponsive(image, hero.src);
     image.alt = '';
     image.style.objectPosition = `${hero.focus[0]}% ${hero.focus[1]}%`;
     // The name comes with the picture, so it never has to wait for the page
@@ -90,5 +91,5 @@ export function opened() {
 // Fetch the big picture early, so a click reacts straight away.
 export function prepare(id) {
     const image = new Image();
-    image.src = stories[id].hero.src;
+    setResponsive(image, stories[id].hero.src);
 }

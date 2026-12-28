@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shreya Meshram – portfolio
 
-## Getting Started
+The personal website of Shreya Meshram, UI/UX Designer & Creative Developer and Tech Lead at Bizleap, Nagpur.
+Live at **https://shreyameshram.in**.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and Lenis. Plain JavaScript, no TypeScript.
+Every page is static, so it is fast and needs no server.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # check that the site builds before pushing
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Name, links, projects, client logos, skills, quick facts | `src/data/site.js` |
+| Blog posts and case-study notes | `src/data/posts.js` |
+| Case-study page content | `src/data/stories.js` |
+| Text of the About, Work and Services pages | `src/data/pages.js` |
+| Pages | `src/app/` |
+| Components | `src/components/` |
+| Styles, split by part of the site | `src/styles/` (loaded in order from `src/app/globals.css`) |
+| Pictures | `public/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Common jobs
 
-## Learn More
+**Add a blog post.** Copy a block in `src/data/posts.js`, change the words and give it a new `slug`.
+The sitemap picks it up on its own. When you change a post later, add `updated: 'YYYY-MM-DD'`.
 
-To learn more about Next.js, take a look at the following resources:
+**Add or change a picture.** Put it in `public/work` (or `about`, `menu`, `proof`, `silk`), then run
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+python scripts/make-image-sizes.py
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This saves smaller copies (640, 960 and 1280px wide) next to it and updates `src/data/imageSizes.js`,
+so phones download a smaller file. Needs Python 3 with Pillow (`pip install pillow`).
+A picture without copies still works; it is just always downloaded at full size.
 
-## Deploy on Vercel
+**The hero hands.** `public/hands` holds the hand pictures and their motion maps. The `-small` files are
+the same pictures at a lower size for screens up to 820px wide.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Add a style.** Put it in the file in `src/styles/` for that part of the site. The files load in number
+order, and a later file can override an earlier one, so keep the order in `globals.css`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO
+
+- Page titles, descriptions and canonical addresses: `src/lib/seo.js` and each page's `metadata`.
+- Structured data for Google (Person, WebSite, breadcrumbs, articles): `src/app/layout.jsx` and the pages.
+- Other profiles that help Google recognise the same person: `profiles` in `src/data/site.js`.
+- `/sitemap.xml` is made by `src/app/sitemap.js`. `public/robots.txt` points to it.
+- `public/llms.txt` is a short summary for AI search tools. Keep it in step with `site.js`.
+
+## Analytics
+
+Vercel Web Analytics is loaded in `src/app/layout.jsx` on the live site only. Turn it on in the Vercel
+project under **Analytics**. Sent enquiries (WhatsApp or email) are counted as the event `Enquiry sent`;
+Vercel shows custom events on its paid plans.
+
+## Deploy
+
+Pushed to GitHub, deployed on Vercel. The domain `shreyameshram.in` uses Vercel's nameservers.

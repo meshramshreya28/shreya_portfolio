@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { answers } from '@/data/site';
+import { responsive } from '@/lib/images';
 
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
@@ -57,10 +58,10 @@ export function Compare() {
     return (
         <div ref={box} className="proof-window proof-compare" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/proof/design-sketch.webp" alt="" loading="lazy" width="1600" height="733" draggable="false" />
+            <img {...responsive('/proof/design-sketch.webp')} src="/proof/design-sketch.webp" alt="" loading="lazy" width="1600" height="733" draggable="false" />
             <div className="proof-after">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/proof/design.webp" alt="" loading="lazy" width="1600" height="733" draggable="false" />
+                <img {...responsive('/proof/design.webp')} src="/proof/design.webp" alt="" loading="lazy" width="1600" height="733" draggable="false" />
             </div>
             <i className="proof-edge" />
             <span className="proof-handle">
@@ -249,10 +250,10 @@ export function Lines() {
     return (
         <div ref={box} className="proof-window" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/proof/code.webp" alt="" loading="lazy" width="1600" height="733" />
+            <img {...responsive('/proof/code.webp')} src="/proof/code.webp" alt="" loading="lazy" width="1600" height="733" />
             <div className="proof-after">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/proof/code-lines.webp" alt="" loading="lazy" width="1600" height="733" />
+                <img {...responsive('/proof/code-lines.webp')} src="/proof/code-lines.webp" alt="" loading="lazy" width="1600" height="733" />
                 <canvas ref={canvas} />
             </div>
             <i className="proof-edge" />

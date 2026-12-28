@@ -6,6 +6,7 @@ import ProjectHero from '@/components/ProjectHero';
 import { address, pageInfo, trail } from '@/lib/seo';
 import { projects, site } from '@/data/site';
 import { stories } from '@/data/stories';
+import { responsive } from '@/lib/images';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ id }) => ({ slug: id }));
@@ -67,7 +68,7 @@ export default async function ProjectPage({ params }) {
 
                 <div className="story-screen">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={project.image} alt={project.imageAlt} width="1600" height="730" loading="lazy" style={{ objectPosition: story.screen }} />
+                    <img {...responsive(project.image)} src={project.image} alt={project.imageAlt} width="1600" height="730" loading="lazy" style={{ objectPosition: story.screen }} />
                 </div>
 
                 <section className="story-built">
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }) {
                     <div className="story-pair">
                         {story.pair.map((picture) => (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img key={picture.src} src={picture.src} alt={picture.alt} width={picture.size[0]} height={picture.size[1]} loading="lazy" />
+                            <img key={picture.src} {...responsive(picture.src, '(max-width: 820px) 100vw, 60vw')} src={picture.src} alt={picture.alt} width={picture.size[0]} height={picture.size[1]} loading="lazy" />
                         ))}
                     </div>
                 )}

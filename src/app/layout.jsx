@@ -1,4 +1,5 @@
 import { Manrope } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -30,6 +31,7 @@ export const metadata = {
     locale: 'en_IN',
   },
   twitter: { card: 'summary_large_image' },
+  ...(site.googleVerification && { verification: { google: site.googleVerification } }),
 };
 
 export const viewport = {
@@ -46,13 +48,20 @@ const person = {
       name: site.name,
       url: address,
       description: answers[0].answer,
+      image: `${address}/about/shreya-meshram.webp`,
       jobTitle: site.role,
       email: `mailto:${site.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-      worksFor: { '@type': 'Organization', name: site.company, url: site.companyUrl },
+      worksFor: {
+        '@type': 'Organization',
+        '@id': `${site.companyUrl}/#organization`,
+        name: site.company,
+        url: site.companyUrl,
+        sameAs: [site.companyLinkedin].filter(Boolean),
+      },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni University, Amravati' },
       knowsAbout: ['UI/UX design', 'Web design', 'Frontend development', 'React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Search engine optimization'],
-      sameAs: [site.github, site.linkedin].filter(Boolean),
+      sameAs: [site.linkedin, site.github, ...site.profiles].filter(Boolean),
     },
     {
       '@type': 'WebSite',
@@ -60,6 +69,7 @@ const person = {
       name: site.name,
       url: address,
       inLanguage: 'en',
+      publisher: { '@id': `${address}/#person` },
     },
   ],
 };
@@ -89,6 +99,16 @@ export default function RootLayout({ children }) {
           <EnquiryPanel />
           <PageCover />
         </SmoothScroll>
+        {/* Vercel Web Analytics: visits and clicks, no cookies. Turn it on in the Vercel project
+            under Analytics. Only loads on the live site, not while you work locally. */}
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <Script id="analytics-queue" strategy="afterInteractive">
+              {'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };'}
+            </Script>
+            <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+          </>
+        )}
       </body>
     </html>
   );

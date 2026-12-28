@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { site } from '@/data/site';
+import { track } from '@/lib/track';
 
 // A short enquiry: one question at a time, mostly taps, with a progress bar.
 // At the end it opens WhatsApp (or email) with the answers already written,
@@ -17,10 +18,7 @@ export default function ContactForm() {
     const [answers, setAnswers] = useState({});
     const [name, setName] = useState('');
     const [note, setNote] = useState('');
-    const card = useRef(null);
     const total = questions.length + 1;
-
-
     const last = step === questions.length;
 
     const pick = (key, value) => {
@@ -29,7 +27,7 @@ export default function ContactForm() {
     };
 
     const text = [
-        `Hi Shreya, I found you through your website.`,
+        'Hi Shreya, I found you through your website.',
         `I need: ${answers.need || '-'}`,
         `Project: ${answers.size || '-'}`,
         `Start: ${answers.when || '-'}`,
@@ -39,9 +37,11 @@ export default function ContactForm() {
 
     const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
     const email = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${answers.need || 'website'}`)}&body=${encodeURIComponent(text)}`;
+    // Counts sent enquiries in Vercel Analytics, with the answers but never the name or details
+    const sent = (via) => track('Enquiry sent', { via, need: answers.need || '-', size: answers.size || '-', when: answers.when || '-' });
 
     return (
-        <div ref={card} className="enquiry">
+        <div className="enquiry">
             <div className="enquiry-top">
                 <span>Step {step + 1} of {total}</span>
                 {step > 0 && <button type="button" className="enquiry-back" onClick={() => setStep(step - 1)}>Back</button>}
@@ -78,8 +78,8 @@ export default function ContactForm() {
                         <textarea rows={2} value={note} onChange={(event) => setNote(event.target.value)} placeholder="A link, an idea or a deadline" />
                     </label>
                     <div className="enquiry-send">
-                        <a className="button" href={whatsapp} target="_blank" rel="noreferrer">Send on WhatsApp</a>
-                        <a className="text-link" href={email}>or send it by email</a>
+                        <a className="button" href={whatsapp} target="_blank" rel="noreferrer" onClick={() => sent('WhatsApp')}>Send on WhatsApp</a>
+                        <a className="text-link" href={email} onClick={() => sent('Email')}>or send it by email</a>
                     </div>
                 </div>
             )}

@@ -1,13 +1,15 @@
 'use client';
 
 import { Fragment, useEffect, useRef } from 'react';
-import { preload } from 'react-dom';
 
 // Every hand has two files in /public/hands:
 //   ...-hand.webp  a few large pictures of the hand, from reaching to relaxed
 //   ...-move.webp  a map of how each pixel moves from one picture to the next
 // The graphics card uses the map to bend the hand, so it stays sharp at every moment.
+// Phones get the ...-small.webp versions: the same pictures at a lower size, about half the download.
 const COLUMNS = 4;
+const SMALL_SCREEN = '(max-width: 820px)';
+const SMALL = { cell: [800, 279], map: [400, 140] };
 const name = 'Shreya Meshram';
 const hands = [
   {
@@ -68,11 +70,14 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 const ease = (value) => value * value * (3 - 2 * value);
 
 // Start downloading the hand pictures with the page itself, not after the scripts load,
-// so the hands arrive before people start scrolling.
+// so the hands arrive before people start scrolling. Each screen size downloads only its own set.
 const handFiles = ['human-hand', 'human-move', 'robot-hand', 'robot-move'];
+const handLinks = [
+  ...handFiles.map((file) => ({ href: `/hands/${file}.webp`, media: '(min-width: 821px)' })),
+  ...handFiles.map((file) => ({ href: `/hands/${file}-small.webp`, media: SMALL_SCREEN })),
+];
 
 export default function Hero() {
-  handFiles.forEach((file) => preload(`/hands/${file}.webp`, { as: 'fetch', crossOrigin: 'anonymous', fetchPriority: 'high' }));
   const section = useRef(null);
   const canvas = useRef(null);
   const light = useRef(null);
@@ -156,8 +161,21 @@ export default function Hero() {
       return result;
     };
 
-    const load = async ({ name, cell, map, stops }) => {
-      const [sheet, moves] = await Promise.all([unpack(`/hands/${name}-hand.webp`), unpack(`/hands/${name}-move.webp`)]);
+    // The screen size is checked once, so the hands never swap pictures halfway through.
+    const small = window.matchMedia(SMALL_SCREEN).matches;
+    const files = (name, end) => Promise.all([unpack(`/hands/${name}-hand${end}.webp`), unpack(`/hands/${name}-move${end}.webp`)]);
+    const load = async ({ name, stops, ...big }) => {
+      let { cell, map } = small ? SMALL : big;
+      let sheet;
+      let moves;
+      try {
+        [sheet, moves] = await files(name, small ? '-small' : '');
+      } catch {
+        if (!small) throw new Error('hands missing');
+        // The phone versions are not there yet (run scripts/make-image-sizes.py): use the big ones
+        ({ cell, map } = big);
+        [sheet, moves] = await files(name, '');
+      }
       const pictures = [];
       const ahead = [];
       const behind = [];
@@ -325,6 +343,9 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero" ref={section}>
+      {handLinks.map(({ href, media }) => (
+        <link key={href} rel="preload" href={href} as="fetch" crossOrigin="anonymous" media={media} />
+      ))}
       <div className="hero-stage">
         <div className="glass" aria-hidden="true" />
 

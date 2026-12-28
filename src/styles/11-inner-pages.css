@@ -1,0 +1,230 @@
+/* ---------- Inner pages ---------- */
+.page {
+  padding: 0 var(--gutter);
+  background: radial-gradient(ellipse 60% 520px at 22% -120px, #101f6b, transparent);
+}
+
+.page-head {
+  padding: clamp(150px, 24vh, 260px) 0 clamp(56px, 8vw, 120px);
+}
+
+.page-head h1 {
+  max-width: 15em;
+}
+
+/* Services hero: one huge centred line that rises in on load, with the first project card
+   peeking up from below it, ready to grow as you scroll */
+.page-head.is-hero {
+  padding: clamp(130px, 19vh, 200px) 0 0;
+  text-align: center;
+}
+
+.page-head.is-hero h1 {
+  max-width: none;
+  font-size: clamp(3rem, 7.4vw, 9.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  animation: hero-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.page-head.is-hero p {
+  max-width: 46rem;
+  text-wrap: balance;
+  margin-inline: auto;
+  animation: hero-rise 1.2s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 -20% 0);
+    transform: none;
+  }
+}
+
+.page-head.is-hero+.zoom {
+  margin-top: -15svh;
+}
+
+.page-head.is-hero+.zoom .zoom-frame {
+  animation: hero-card 1.4s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hero-card {
+  from {
+    opacity: 0;
+    transform: translateY(80px) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .page-head.is-hero h1,
+  .page-head.is-hero p,
+  .page-head.is-hero+.pad .pad-stack {
+    animation: hero-card 1.4s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .page-head.is-hero+.zoom .zoom-frame {
+    animation: none;
+  }
+}
+
+.page-head p {
+  max-width: 30em;
+  margin-top: clamp(22px, 2.4vw, 36px);
+  color: var(--text);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 22px 5vw;
+  padding: clamp(34px, 4vw, 64px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+
+.row h2,
+.steps h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3.6rem);
+}
+
+.steps {
+  padding: var(--space) 0 0;
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px clamp(20px, 3vw, 52px);
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+.steps li {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.steps h3 {
+  font: 500 1.35rem / 1.2 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.steps p {
+  margin-top: 10px;
+  color: var(--text);
+}
+
+.page-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 30px;
+  padding: clamp(48px, 6vw, 88px) 0 var(--space);
+}
+
+.profile .page-next {
+  padding-bottom: 0;
+}
+
+.projects article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 34px 5vw;
+  align-items: start;
+  padding: clamp(34px, 4vw, 64px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+
+.projects img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.projects h2 {
+  font-size: clamp(1.9rem, 3.4vw, 3.6rem);
+}
+
+.projects dl {
+  margin-top: 26px;
+}
+
+.projects dl>div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.projects dt {
+  color: var(--text);
+}
+
+.more {
+  padding: clamp(50px, 6vw, 100px) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.more h2 {
+  font-size: clamp(1.9rem, 3.4vw, 3.6rem);
+}
+
+.more ul {
+  margin-top: 30px;
+}
+
+.more li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 4vw;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.more h3 {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.more-next {
+  padding: 16px 0 0;
+}
+
+.more-next .text-link {
+  display: inline-block;
+}
+
+/* Same as the other text links: a faint line that fills in on hover. On touch screens it is already filled. */
+.more-next .text-link:hover {
+  background-position: 0 var(--line-y);
+  background-size: 100% 1px;
+}
+
+@media (hover: none) {
+  .more-next .text-link {
+    background-position: 0 var(--line-y);
+    background-size: 100% 1px;
+  }
+}
+
+.more small {
+  display: block;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 0.9375rem;
+}

@@ -4,6 +4,7 @@ import PostMotion from './PostMotion';
 import NextNote from './NextNote';
 import { address, day, trail } from '@/lib/seo';
 import { anchor, livePosts, readTime } from '@/data/posts';
+import { responsive } from '@/lib/images';
 
 // One part of a post. Add parts in src/data/posts.js.
 function Part({ part }) {
@@ -25,7 +26,7 @@ function Part({ part }) {
     return (
       <figure>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={part.image} alt={part.alt} width={part.width} height={part.height} loading="lazy" />
+        <img {...responsive(part.image, '(max-width: 820px) 100vw, 70vw')} src={part.image} alt={part.alt} width={part.width} height={part.height} loading="lazy" />
         {part.caption && <figcaption>{part.caption}</figcaption>}
       </figure>
     );
@@ -67,7 +68,7 @@ export default function Post({ post }) {
 
         <figure className="post-cover">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt={post.imageAlt} width="1200" height="630" />
+          <img {...responsive(post.image)} src={post.image} alt={post.imageAlt} width="1200" height="630" />
         </figure>
 
         <div className="post-layout">

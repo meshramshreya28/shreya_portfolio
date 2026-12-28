@@ -5,6 +5,7 @@ export const site = {
   role: 'UI/UX Tech Lead',
   company: 'Bizleap',
   companyUrl: 'https://bizleap.in',
+  companyLinkedin: 'https://www.linkedin.com/company/bizleapinc',
   email: 'meshramshreya28@gmail.com',
   // WhatsApp number for the contact form, with the country code and no + or spaces
   whatsapp: '919284631329',
@@ -12,6 +13,13 @@ export const site = {
   // Leave these empty to hide the link. Example: 'https://www.linkedin.com/in/your-name'
   linkedin: 'https://www.linkedin.com/in/shreya-meshram28',
   resume: '',
+  // Other public pages about you, for Google only (not shown on the site). They help Google
+  // see that all these profiles are the same person. Add any you have, one address each, e.g.
+  // 'https://www.behance.net/your-name', 'https://dribbble.com/your-name', your team page on bizleap.in.
+  profiles: [],
+  // Google Search Console: only if you verify with the "HTML tag" method, paste the code from
+  // content="..." here. Leave it empty if you verify the whole domain with a DNS record (better).
+  googleVerification: '',
 };
 
 export const navLinks = [
@@ -33,7 +41,8 @@ export const clients = [
   { name: 'Watch Inc', url: 'https://watch-inc.vercel.app' },
   { name: 'ICW by SUKO', logo: '/logos/icw.webp', w: 240, h: 1.25, url: 'https://www.indiancorporatewear.com' },
   { name: 'ASMA, Advait Stock Market Academy', logo: '/logos/asma.webp', w: 131, h: 1.8, url: 'https://asma-rho.vercel.app' },
-  { name: 'FORM6', logo: '/logos/form6.webp', w: 560, h: 0.82, url: 'https://form-6-new.vercel.app' },
+  // FORM6 link hidden: the live site shows "Logged in as Administrator" to every visitor. Put the url back once fixed.
+  { name: 'FORM6', logo: '/logos/form6.webp', w: 560, h: 0.82 },
   { name: 'Rajwadi Rajputi Poshak', logo: '/logos/rajwadi.webp', w: 146, h: 1.8 },
   { name: 'Aiveeno', logo: '/logos/aiveeno.webp', w: 789, h: 0.62, url: 'https://aiveeno.vercel.app' },
   { name: 'Arvind Pharmaceuticals', logo: '/logos/arvind.webp', w: 385, h: 1.05 },
@@ -164,7 +173,8 @@ export const projects = [
     challenge: 'Help people pick the right range without reading a wall of science.',
     solution: 'Two clear choices on the first screen, and a page for each of the four health goals for anyone who is unsure.',
     tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Lenis', 'Express', 'PostgreSQL'],
-    liveUrl: 'https://form-6-new.vercel.app',
+    // Hidden until the live site stops showing "Logged in as Administrator" to visitors:
+    // liveUrl: 'https://form-6-new.vercel.app',
   },
 ];
 

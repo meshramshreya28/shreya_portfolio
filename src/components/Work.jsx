@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import useOneByOne from './useOneByOne';
 import { projects } from '@/data/site';
 import { openProject, prepare } from '@/lib/open';
+import { responsive } from '@/lib/images';
 
 export default function Work() {
   const section = useRef(null);
@@ -45,7 +46,7 @@ export default function Work() {
           {projects.map((item, i) => (
             <div key={item.id} className={place(i)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.back} alt="" style={{ objectPosition: item.focus }} />
+              <img {...responsive(item.back)} src={item.back} alt="" style={{ objectPosition: item.focus }} />
             </div>
           ))}
         </div>
@@ -54,7 +55,7 @@ export default function Work() {
           {projects.map((item, i) => (
             <div key={item.id} className={place(i)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.window} alt={item.imageAlt} width="880" height="1100" />
+              <img {...responsive(item.window, '(max-width: 820px) 100vw, 50vw')} src={item.window} alt={item.imageAlt} width="880" height="1100" />
             </div>
           ))}
         </div>

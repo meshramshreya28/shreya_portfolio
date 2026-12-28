@@ -1,0 +1,176 @@
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 820px) {
+
+  h1,
+  h2,
+  .hero-title p {
+    font-size: clamp(2.3rem, 10.4vw, 4.6rem);
+  }
+
+  .hero-title h1,
+  .hero-title p {
+    font-size: clamp(2rem, 9.2vw, 4.4rem);
+  }
+
+  .nav-logo {
+    top: 14px;
+  }
+
+  .nav-logo span,
+  .nav-quick {
+    display: none;
+  }
+
+  .nav {
+    top: 14px;
+    left: calc(var(--gutter) + 66px);
+  }
+
+  .nav-talk {
+    min-width: 0;
+    padding: 0 20px;
+  }
+
+  .hero-title,
+  .hero-stage .glass {
+    top: 43%;
+  }
+
+  .hero-title {
+    --large: 1.4;
+    --drop: calc(7vh + 4.6vw);
+  }
+
+  .hero-foot {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-foot .pills {
+    justify-content: flex-start;
+  }
+
+  .pills li {
+    min-width: 0;
+    padding: 11px 19px;
+  }
+
+  .skill {
+    grid-template-columns: 1fr;
+    padding: 34px 0 46px;
+  }
+
+  .skill h2 {
+    font-size: clamp(3.4rem, 17vw, 7rem);
+  }
+
+  .proof-window {
+    aspect-ratio: 1.06;
+  }
+
+  .proof-window img[src*='code'] {
+    object-position: 72% 50%;
+  }
+
+  .proof-search {
+    aspect-ratio: auto;
+    padding: 26px 18px;
+    align-content: start;
+  }
+
+  .proof-answer {
+    min-height: 9em;
+  }
+
+  .proof-ask button {
+    min-height: 44px;
+    padding: 0 15px;
+  }
+
+  .story-start,
+  .story-built,
+  .story-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .row,
+  .steps ol,
+  .more li,
+  .projects article {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head {
+    padding-top: 130px;
+  }
+
+  .projects dl>div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .story-start dl>div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  .story-next {
+    grid-template-columns: 1fr;
+  }
+
+  .story {
+    --space: 76px;
+  }
+
+  .story-start {
+    gap: 26px;
+  }
+
+  .story-screen {
+    padding: 0;
+  }
+
+  .story-screen img {
+    height: auto;
+    aspect-ratio: 1.12;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .story-pair {
+    gap: 10px;
+  }
+
+  .story-pair img {
+    height: auto;
+    aspect-ratio: 1.12;
+  }
+
+  .story-next img {
+    justify-self: start;
+    width: 100%;
+    aspect-ratio: 0.92;
+    object-fit: cover;
+  }
+
+  .contact {
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  .contact-bloom {
+    top: auto;
+    bottom: 0;
+    height: 60vw;
+    min-height: 300px;
+    object-position: 88% 50%;
+    -webkit-mask-image: linear-gradient(transparent, #000 28%);
+    mask-image: linear-gradient(transparent, #000 28%);
+  }
+
+  .contact-end {
+    gap: 14px;
+    font-size: 0.8125rem;
+    margin-top: 40vw;
+    text-shadow: 0 0 12px #000;
+  }
+}

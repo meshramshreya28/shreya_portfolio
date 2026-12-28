@@ -1,0 +1,135 @@
+/* ---------- People who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Upright screens: the name stands under the window */
+@media (orientation: portrait) {
+  .work-window {
+    top: 55%;
+    width: min(60vw, 42vh);
+  }
+
+  .work-names li {
+    right: var(--gutter);
+    top: calc(55% + min(37.5vw, 26.25vh) + 22px);
+    translate: none;
+  }
+
+  .work-names h3 {
+    font-size: clamp(2.4rem, 11vw, 6rem);
+  }
+
+  .work-view {
+    left: auto;
+    right: calc(50% - min(30vw, 21vh) - 22px);
+    top: calc(55% + min(37.5vw, 26.25vh) - 62px);
+    width: 84px;
+    height: 84px;
+  }
+
+  .work-back::after {
+    background: linear-gradient(rgb(2 3 9 / 0.38), rgb(2 3 9 / 0.05) 18%, rgb(2 3 9 / 0.1) 44%, rgb(2 3 9 / 0.82) 76%);
+  }
+}
+
+html[data-work] header.is-scrolled::before {
+  opacity: 0;
+}
+
+/* Project pages: no dark band over the pictures, only where words pass under the bar. The logo gets its own small dark plate, like the buttons beside it. */
+.nav-logo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -16px;
+  border-radius: 99px;
+  background: rgb(5 7 15 / 0.78);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+html[data-picture] header.is-scrolled::before {
+  opacity: 0;
+}
+
+html[data-picture] header.is-scrolled:not(.menu-open) .nav-logo::before {
+  opacity: 1;
+}
+
+@media (orientation: portrait) {
+  .nav-logo::before {
+    inset: 0 -8px;
+  }
+
+  /* The picture ends above the name, so the words never cover the product */
+  .opening img,
+  .story-hero>img {
+    height: 72vh;
+    height: 72svh;
+  }
+
+  .story-hero::after,
+  .opening>div::after {
+    background: linear-gradient(rgb(2 3 9 / 0.42), transparent 15%, transparent 46%, #000 71.5%);
+  }
+
+  .story-hero {
+    background: #000;
+  }
+
+  .story-title {
+    bottom: clamp(24px, 4vh, 40px);
+    gap: 18px;
+  }
+
+  .story-title>div {
+    width: 100%;
+  }
+
+  .story-title h1,
+  .story-title b {
+    font-size: clamp(3.4rem, 16vw, 9rem);
+  }
+
+  .choices-screen {
+    --foot: calc(86px + (var(--rows) - 1) * 48px);
+  }
+
+  .choices-words {
+    max-width: none;
+    right: var(--gutter);
+    top: auto;
+    bottom: calc(var(--foot) + 66px);
+  }
+
+  .choices-words h2 {
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+  }
+
+  .choices-words p {
+    display: none;
+  }
+
+  .choices-name {
+    bottom: var(--foot);
+  }
+
+  .choices-row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 0 12px;
+  }
+
+  .choices-screen::after {
+    background: linear-gradient(rgb(2 3 9 / 0.4), transparent 18%, transparent 46%, rgb(2 3 9 / 0.93) 88%);
+  }
+}

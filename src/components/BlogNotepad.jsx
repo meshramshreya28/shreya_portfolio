@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { openNote } from '@/lib/openNote';
 import { readTime } from '@/data/posts';
+import { responsive } from '@/lib/images';
 
 // The blog as a notepad. The section pins and the posts lie on top of each other like pages.
 // As you scroll, the top page tips over its bottom edge and folds away, showing the next one,
@@ -99,7 +100,7 @@ export default function BlogNotepad({ posts }) {
                             </div>
                             <div className="pad-photo">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={post.image} alt={post.imageAlt || ''} width="1200" height="630" loading={index < 2 ? 'eager' : 'lazy'} />
+                                <img {...responsive(post.image)} src={post.image} alt={post.imageAlt || ''} width="1200" height="630" loading={index < 2 ? 'eager' : 'lazy'} />
                             </div>
                         </article>
                     ))}

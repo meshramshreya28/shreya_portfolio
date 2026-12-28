@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import { site } from '@/data/site';
+import { responsive } from '@/lib/images';
 
 export default function Contact({ line: withLine = true }) {
   const [message, setMessage] = useState('');
@@ -51,7 +52,7 @@ export default function Contact({ line: withLine = true }) {
       )}
       <footer id="contact" className="contact">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="contact-bloom" src="/silk/bloom.jpg" alt="" loading="lazy" width="1672" height="941" />
+        <img className="contact-bloom" {...responsive('/silk/bloom.jpg')} src="/silk/bloom.jpg" alt="" loading="lazy" width="1672" height="941" />
 
         <div className="contact-main">
           <h2>

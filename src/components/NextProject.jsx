@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { openProject, prepare } from '@/lib/open';
+import { responsive } from '@/lib/images';
 
 // The next project waits at the end of the page. Its window opens the same way as on the home page.
 export default function NextProject({ project }) {
@@ -32,7 +33,7 @@ export default function NextProject({ project }) {
                 <strong>{project.title}</strong>
             </span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img ref={picture} src={project.window} alt="" width="880" height="1100" loading="lazy" />
+            <img ref={picture} {...responsive(project.window, '(max-width: 820px) 100vw, 50vw')} src={project.window} alt="" width="880" height="1100" loading="lazy" />
         </Link>
     );
 }

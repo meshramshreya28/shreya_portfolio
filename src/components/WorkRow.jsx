@@ -7,6 +7,7 @@ import { useLenis } from 'lenis/react';
 import { clientWork, projects } from '@/data/site';
 import { stories } from '@/data/stories';
 import { workPage } from '@/data/pages';
+import { responsive } from '@/lib/images';
 
 // Work page: a row of tall pictures that slides sideways, with a little parallax inside each picture.
 // Click one and it grows to fill the screen while all the others shrink into a small strip at the bottom.
@@ -199,7 +200,7 @@ export default function WorkRow() {
                         <li key={`${copy}-${project.id}`} aria-hidden={copy !== 1 || undefined}>
                             <button type="button" onClick={() => show(index)} aria-label={`Open ${project.title}`} tabIndex={copy === 1 ? 0 : -1}>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={project.image} alt={copy === 1 ? `${project.title} website` : ''} style={{ objectPosition: project.focus }} loading={copy === 1 ? 'eager' : 'lazy'} />
+                                <img {...responsive(project.image, '340px')} src={project.image} alt={copy === 1 ? `${project.title} website` : ''} style={{ objectPosition: project.focus }} loading={copy === 1 ? 'eager' : 'lazy'} />
                             </button>
                             <span className="photos-name">{project.title}</span>
                         </li>
@@ -213,7 +214,7 @@ export default function WorkRow() {
                 <div ref={dialog} className="photos-open" role="dialog" aria-modal="true" aria-label={item.title}>
                     <div ref={big} className="photos-big">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img key={item.id} src={item.image} alt="" style={{ objectPosition: item.focus }} />
+                        <img key={item.id} {...responsive(item.image)} src={item.image} alt="" style={{ objectPosition: item.focus }} />
                     </div>
                     <button ref={closeButton} type="button" className={`photos-close${busy ? '' : ' is-in'}`} onClick={close}>Close</button>
                     <div className={`photos-words${busy ? '' : ' is-in'}`}>
@@ -230,7 +231,7 @@ export default function WorkRow() {
                             <li key={project.id} className={index === open ? 'is-on' : ''}>
                                 <button type="button" onClick={() => !busy && setOpen(index)} aria-label={`Show ${project.title}`}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={project.image} alt="" style={{ objectPosition: project.focus }} />
+                                    <img {...responsive(project.image, '52px')} src={project.image} alt="" style={{ objectPosition: project.focus }} />
                                 </button>
                             </li>
                         ))}

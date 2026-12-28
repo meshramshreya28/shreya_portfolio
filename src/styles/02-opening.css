@@ -1,0 +1,111 @@
+/* ---------- Opening ----------
+   First visit only. The name comes in large, rolling up letter by letter, then shrinks into its place in the hero.
+   It is the real heading all the time, so nothing is swapped and Google reads it at once. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+html:not([data-seen]) .hero-title h1 {
+  animation: settle 1s 1.45s cubic-bezier(0.7, 0, 0.14, 1) both;
+}
+
+/* Each letter rolls up inside a tight window: the first copy passes through, the second one pushes it out and stays */
+html:not([data-seen]) .letter {
+  --start: calc(0.1s + var(--n) * 0.042s);
+  animation: solid 0s calc(var(--start) + 1.05s) both, window 0.3s calc(var(--start) + 0.95s) ease both;
+}
+
+html:not([data-seen]) .letter::before,
+html:not([data-seen]) .letter::after {
+  content: attr(data-letter);
+  content: attr(data-letter) / "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: var(--ink);
+  animation: roll 1.05s var(--start) cubic-bezier(0.1, 0.55, 0.36, 1) both, gone 0s calc(var(--start) + 1.05s) forwards;
+}
+
+html:not([data-seen]) .letter::before {
+  --from: 0.82em;
+  --to: -0.82em;
+  clip-path: inset(0 -0.1em 0.12em);
+}
+
+html:not([data-seen]) .letter::after {
+  --from: 1.64em;
+  --to: 0em;
+}
+
+html:not([data-seen]) body:has(.hero) :is(.nav-logo, .nav),
+html:not([data-seen]) .hero-stage .glass {
+  animation-name: show;
+  animation-duration: 0.9s;
+  animation-delay: 2.1s;
+  animation-timing-function: ease;
+  animation-fill-mode: backwards;
+}
+
+/* A refresh, a direct link or another page first: no opening, just a quick soft fade */
+html[data-seen] {
+  --wait: 0s;
+}
+
+html[data-seen='load'] body {
+  animation: appear 0.45s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(var(--drop)) scale(var(--large));
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(var(--from));
+  }
+
+  to {
+    transform: translateY(var(--to));
+  }
+}
+
+@keyframes window {
+  from {
+    clip-path: inset(0.14em -0.1em 0.115em);
+  }
+
+  to {
+    clip-path: inset(0.13em -0.1em -0.25em);
+  }
+}
+
+@keyframes solid {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes gone {
+  to {
+    visibility: hidden;
+  }
+}

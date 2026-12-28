@@ -3,7 +3,8 @@
 // To add one: copy a block, change the words, and give it a new "slug" (the end of its address).
 // `draft: true` hides a post from the site and from Google.
 // `project` links it to a project on the Work page. Use the project's id from site.js.
-// Also add its address to public/sitemap.xml.
+// The sitemap (src/app/sitemap.js) picks it up on its own. If you change a post later, add
+// `updated: 'YYYY-MM-DD'` so Google knows to look again.
 //
 // Parts can be: { text }, { heading }, { list: [] }, { table: [[head], [row]] } or { image, alt, width, height, caption }.
 

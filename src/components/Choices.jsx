@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
+import { responsive } from '@/lib/images';
 
 // One full screen: the picture, its name and the row of names always fit together.
 // Choosing a name slides its picture in with the slanted edge. The screen rests for a moment while scrolling.
@@ -30,7 +31,7 @@ export default function Choices({ title, text, items }) {
                 {items.map((item, i) => (
                     <div key={item.name} className={`choices-picture ${i === now ? `is-on ${before === null ? '' : 'is-moving'}` : i === before ? 'is-before' : ''}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.src} alt={`${item.name}${item.note ? `, ${item.note}` : ''}`} loading="lazy" style={{ objectPosition: item.focus }} />
+                        <img {...responsive(item.src)} src={item.src} alt={`${item.name}${item.note ? `, ${item.note}` : ''}`} loading="lazy" style={{ objectPosition: item.focus }} />
                     </div>
                 ))}
                 <div className="choices-words">

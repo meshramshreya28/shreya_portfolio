@@ -1,0 +1,553 @@
+/* ---------- About ----------
+   Hero: the name splits apart while the photo grows. Then the intro lights up word by word,
+   big numbers, a sticky "How I work", a journey line that fills, and the tools sliding past. */
+/* About hero: one pinned scene. The portrait card grows to full screen (--g),
+   then the intro line lights up over the photo (--r, and --k on each word). */
+/* size of the name in the About hero, shared with the card position */
+.ab-show {
+  --name-size: clamp(3.4rem, min(11.5vw, 22svh), 14rem);
+  --g: 0;
+  --r: 0;
+  --w0: 22vw;
+  position: relative;
+  height: 330svh;
+  margin: 0 calc(var(--gutter) * -1);
+}
+
+.ab-show-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.ab-show-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(26px, 4.4svh, 46px);
+  padding: clamp(110px, 16svh, 170px) var(--gutter) 0;
+  text-align: center;
+  opacity: calc(1 - var(--g) * 1.6);
+  transform: scale(calc(1 - var(--g) * 0.08));
+}
+
+.ab-show-name h1 {
+  font-size: var(--name-size);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  animation: hero-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ab-show-name p {
+  max-width: 34rem;
+  color: var(--text);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.45;
+  text-wrap: balance;
+  animation: hero-rise 1.2s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ab-show-photo {
+  --wend: 46vw;
+  --h0: 64svh;
+  /* the card starts just under the name: top padding + one line of the name + the gap (no measuring, so it never jumps) */
+  --top0: calc(clamp(110px, 16svh, 170px) + var(--name-size) + clamp(26px, 4.4svh, 46px));
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--top0) * (1 - var(--g)));
+  left: calc(50vw + (50vw - var(--wend) / 2) * var(--g));
+  width: calc(var(--h0) * 0.75 + (var(--wend) - var(--h0) * 0.75) * var(--g));
+  height: calc(var(--h0) + (100svh - var(--h0)) * var(--g));
+  margin: 0;
+  overflow: hidden;
+  border-radius: calc(14px * (1 - var(--g)));
+  /* the photo has no background, so a soft cobalt glow sits behind her instead */
+  background: radial-gradient(ellipse 55% 45% at 50% 30%, rgb(79 109 255 / 0.16), transparent 70%), #05060b;
+  transform: translateX(-50%);
+  animation: ab-card 1.4s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* two small labels either side of the card, so the sides are not empty */
+.ab-side {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(32px, 8svh, 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 16rem;
+  color: var(--soft);
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  line-height: 1.35;
+  opacity: calc(1 - var(--g) * 3);
+  /* backwards only: once the load animation ends it lets go, so the scroll fade can work */
+  animation: hero-rise 1.2s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.ab-side span {
+  color: var(--ink);
+}
+
+.ab-side-left {
+  left: var(--gutter);
+}
+
+.ab-side-right {
+  right: var(--gutter);
+  align-items: flex-end;
+  text-align: right;
+}
+
+@keyframes ab-card {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+}
+
+.ab-show-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* small card: the grey-background photo. Once it has grown beside the text: the cut-out on the glow */
+.ab-photo-card {
+  opacity: calc(1 - clamp(0, (var(--g) - 0.55) * 3, 1));
+}
+
+.ab-photo-cut {
+  opacity: clamp(0, (var(--g) - 0.55) * 3, 1);
+}
+
+/* a soft fade on the photo's left edge, so it melts into the black where the words sit */
+.ab-show-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), transparent 35%);
+  opacity: var(--g);
+}
+
+.ab-say {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--gutter);
+  width: calc(54vw - var(--gutter) * 2);
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  opacity: clamp(0, var(--r) * 6, 1);
+}
+
+.ab-say i {
+  --k: 0;
+  font-style: normal;
+  color: rgb(245 246 250 / calc(0.22 + var(--k) * 0.78));
+}
+
+.ab-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px 8vw;
+  padding: var(--space) 0 0;
+}
+
+.ab-ways-head {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.ab-ways h2 {
+  font-size: clamp(2.6rem, 5.4vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.ab-ways-head p {
+  max-width: 28rem;
+  margin-top: 24px;
+  color: var(--text);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.ab-ways ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-ways li {
+  padding: clamp(30px, 3.4vw, 52px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.ab-ways li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ab-ways li span {
+  color: var(--blue);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-ways li h3 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.ab-ways li p {
+  max-width: 30rem;
+  margin-top: 16px;
+  color: var(--text);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  line-height: 1.5;
+}
+
+
+.ab-tools {
+  padding: var(--space) 0 0;
+}
+
+.ab-tools-strip {
+  margin: clamp(32px, 4vw, 60px) calc(var(--gutter) * -1) 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ab-tools-track {
+  display: flex;
+  width: max-content;
+  animation: logos 40s linear infinite;
+}
+
+.ab-tools-track+.ab-tools-track {
+  margin-top: clamp(6px, 1vw, 14px);
+}
+
+/* the second row runs the other way */
+.ab-tools-track.is-back {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.ab-tools-track.is-back li {
+  color: #4a5068;
+}
+
+.ab-tools-strip:hover .ab-tools-track {
+  animation-play-state: paused;
+}
+
+/* the same tools as a plain list for screen readers and search engines (the strip is decorative) */
+.ab-tools-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Off screen: one quiet, large line between the journey and the tools */
+.ab-off {
+  padding: clamp(40px, 6vw, 100px) 0 0;
+}
+
+.ab-off p {
+  max-width: 18em;
+  font-size: clamp(1.8rem, 3.6vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: var(--soft);
+}
+
+.ab-tools-strip ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-tools-strip li {
+  padding: 0 clamp(22px, 2.6vw, 44px);
+  color: var(--soft);
+  font-size: clamp(1.8rem, 3.6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.ab-tools-strip li:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 820px) {
+  .ab-show {
+    --w0: 64vw;
+    height: 300svh;
+  }
+
+  .ab-show-name {
+    padding-top: 110px;
+  }
+
+  .ab-show-name p {
+    display: none;
+  }
+
+  .ab-side {
+    bottom: 22px;
+    max-width: 44vw;
+    font-size: 0.85rem;
+  }
+
+  .ab-show-photo {
+    --wend: 100vw;
+    --h0: 52svh;
+    /* on phones the name takes two lines */
+    --top0: calc(110px + var(--name-size) * 2 + clamp(26px, 4.4svh, 46px));
+    left: 50vw;
+  }
+
+  .ab-show-photo::after {
+    background: linear-gradient(0deg, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.05));
+    opacity: var(--r);
+  }
+
+  .ab-say {
+    top: auto;
+    right: var(--gutter);
+    bottom: 48px;
+    width: auto;
+    transform: none;
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .ab-ways {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-ways-head {
+    position: static;
+  }
+
+}
+
+/* Journey as a horizontal timeline: dates on top, a line with dots, the steps below */
+
+.ab-tools h2 {
+  font-size: clamp(2.6rem, 5.4vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+/* the line runs across all three steps, through the dots */
+
+/* Four disciplines as cards: number, name, one line, then the tools */
+
+/* a cobalt line grows across the top on hover */
+
+/* the journey's pin already leaves room below it, so the next section starts closer */
+.ab-off+.ab-tools {
+  padding-top: clamp(56px, 7vw, 120px);
+}
+
+/* Journey: the section pins and the three steps slide past sideways (--t, 0 → 1) */
+.ab-run {
+  --t: 0;
+  position: relative;
+  height: 300svh;
+  margin: var(--space) calc(var(--gutter) * -1) 0;
+}
+
+.ab-run-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  /* top padding clears the fixed menu bar; everything below shares the rest of the screen */
+  padding: clamp(104px, 14svh, 140px) var(--gutter) clamp(24px, 4svh, 44px);
+  overflow: hidden;
+}
+
+.ab-run-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 24px 8vw;
+}
+
+.ab-run-head h2 {
+  font-size: clamp(2.2rem, min(5.4vw, 10svh), 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.ab-run-head p {
+  max-width: 30rem;
+  color: var(--text);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  line-height: 1.5;
+}
+
+/* progress line under the heading */
+.ab-run-bar {
+  height: 1px;
+  flex: none;
+  margin: clamp(20px, 4svh, 48px) 0 clamp(18px, 3svh, 36px);
+  background: var(--line);
+}
+
+.ab-run-bar span {
+  display: block;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(calc(0.08 + var(--t) * 0.92));
+  transform-origin: 0 50%;
+}
+
+.ab-run-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: clamp(20px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.ab-run-track li {
+  position: relative;
+  flex: 0 0 min(52vw, 860px);
+  display: flex;
+  flex-direction: column;
+  max-height: 520px;
+  padding: clamp(22px, min(3vw, 4.5svh), 48px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  /* only a faint touch of cobalt in the top corner; the card stays mostly near-black */
+  background: radial-gradient(ellipse 45% 55% at 100% 0%, rgb(79 109 255 / 0.1), transparent 70%), #07080e;
+}
+
+.ab-run-when {
+  color: var(--blue);
+  font-size: 0.98rem;
+}
+
+.ab-run-track h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 11em;
+  margin-top: clamp(10px, 2.4svh, 30px);
+  font-size: clamp(2rem, min(4.2vw, 8svh), 5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.ab-run-place {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 1.05rem;
+}
+
+.ab-run-text {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+  margin-top: clamp(12px, 2.4svh, 28px);
+  color: var(--text);
+  font-size: clamp(0.98rem, min(1.15vw, 2.1svh), 1.12rem);
+  line-height: 1.55;
+}
+
+
+@media (max-width: 820px) {
+  .ab-run {
+    height: auto;
+  }
+
+  .ab-run-pin {
+    position: static;
+    height: auto;
+    padding: 0 var(--gutter);
+  }
+
+  .ab-run-head {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-run-bar {
+    display: none;
+  }
+
+  /* on phones the cards become a swipe row that snaps card by card */
+  .ab-run-track {
+    margin: 32px calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter) 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+    transform: none !important;
+  }
+
+  .ab-run-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ab-run-track li {
+    flex: 0 0 84vw;
+    max-height: none;
+    scroll-snap-align: start;
+  }
+
+  /* no pin on phones, so these sections need the normal section gap */
+  .ab-off {
+    padding-top: var(--space);
+  }
+
+  .ab-off+.ab-tools {
+    padding-top: var(--space);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ab-show-name h1,
+  .ab-show-name p,
+  .ab-show-photo {
+    animation: none;
+  }
+
+  .ab-tools-track {
+    animation: none;
+  }
+}

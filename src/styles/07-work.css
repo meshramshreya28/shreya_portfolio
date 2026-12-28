@@ -1,0 +1,191 @@
+/* ---------- Work: picture in picture. The close-up slides up while the window slides down ---------- */
+.work {
+  --move: 1s cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  height: calc(100vh + (var(--count) - 1) * 60vh);
+}
+
+.work-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #020309;
+  cursor: pointer;
+  animation: work-in 0.35s ease;
+}
+
+@keyframes work-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.work-back,
+.work-back>div,
+.work-window>div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.work-back>div {
+  clip-path: polygon(0 -8%, 100% 0, 100% 108%, 0 108%);
+  transition: clip-path var(--move);
+}
+
+.work-back>.is-next {
+  clip-path: polygon(0 100%, 100% 108%, 100% 108%, 0 108%);
+}
+
+.work-back img,
+.work-window img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform var(--move);
+}
+
+.work-back .is-next img {
+  transform: translateY(32%);
+}
+
+.work-back .is-past img {
+  transform: translateY(-32%);
+}
+
+/* A quiet shade on the left so the names are easy to read on every picture */
+.work-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(2 3 9 / 0.55), rgb(2 3 9 / 0.05) 60%), linear-gradient(rgb(2 3 9 / 0.38), transparent 20%, transparent 80%, rgb(2 3 9 / 0.38));
+}
+
+.work-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(22vw, 47vh);
+  aspect-ratio: 0.8;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.work-window>div {
+  clip-path: inset(0);
+  transition: clip-path var(--move);
+}
+
+.work-window>.is-next {
+  clip-path: inset(0 0 100% 0);
+}
+
+.work-window .is-next img {
+  transform: translateY(-32%);
+}
+
+.work-window .is-past img {
+  transform: translateY(32%);
+}
+
+.work-names li {
+  position: absolute;
+  left: var(--gutter);
+  right: calc(50% + min(11vw, 23.5vh) + 2vw);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.work-names h3 {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  font: 500 clamp(2rem, 4.1vw, 5.2rem) / 1.04 var(--sans);
+  letter-spacing: -0.055em;
+}
+
+.work-names p {
+  overflow: hidden;
+  margin-top: 6px;
+  color: #dfe3f2;
+  font-size: clamp(0.9375rem, 1.1vw, 1.3rem);
+}
+
+.work-names span {
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.75s;
+}
+
+.work-names .is-on span {
+  transition: transform 0.95s 0.38s var(--slow), opacity 0.4s 0.38s;
+}
+
+.work-names .is-next span {
+  transform: translateY(125%);
+  opacity: 0;
+}
+
+.work-names .is-past span {
+  transform: translateY(-125%);
+  opacity: 0;
+}
+
+.work-view {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + min(11vw, 23.5vh) - 60px);
+  top: calc(50% + min(13.75vw, 29.375vh) - 60px);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #fff;
+  color: #05070f;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+@media (hover: hover) {
+  .work-view {
+    transition: scale 0.5s var(--slow);
+  }
+
+  .work-stage:hover .work-view {
+    scale: 1.12;
+  }
+}
+
+.work-stage h2 {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(22px, 4.4vh, 44px);
+  font-size: clamp(1.6rem, 2.5vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.work-stage>.text-link {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: calc(clamp(22px, 4.4vh, 44px) - 12px);
+  font-size: clamp(1rem, 1.15vw, 1.35rem);
+}
+
+html[data-still] .work-stage {
+  animation: work-wait 0.3s 3s both;
+}
+
+html[data-still] .work-stage * {
+  transition: none !important;
+}
+
+@keyframes work-wait {
+  from {
+    opacity: 0;
+  }
+}
