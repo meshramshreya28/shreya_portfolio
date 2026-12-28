@@ -3052,7 +3052,8 @@ html[data-still] .work-stage * {
   margin-top: 0.5em;
 }
 
-.post-body>p:not(.post-link)+.post-link {
+.post-body>p:not(.post-link)+.post-link,
+.post-table+.post-link {
   margin-top: 2.4em;
 }
 
@@ -5295,6 +5296,15 @@ html[data-shown] header {
     flex: 0 0 84vw;
     max-height: none;
     scroll-snap-align: start;
+  }
+
+  /* no pin on phones, so these sections need the normal section gap */
+  .ab-off {
+    padding-top: var(--space);
+  }
+
+  .ab-off+.ab-tools {
+    padding-top: var(--space);
   }
 }
 
