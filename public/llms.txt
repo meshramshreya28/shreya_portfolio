@@ -1,0 +1,32 @@
+# Shreya Meshram
+
+> Shreya Meshram is a UI/UX designer and frontend developer from Nagpur, Maharashtra, India. She is the UI/UX Tech Lead at Bizleap, a digital marketing and technology agency in Nagpur, and a final-year B.Tech student at G.H. Raisoni University, Amravati (graduating 2027).
+
+She designs websites and apps, builds them with React, Next.js, Tailwind CSS and GSAP, and handles the SEO that helps people find them. She started as a web development intern at Bizleap (June to December 2026) and has led design and frontend there since December 2026. She has built more than 14 websites.
+
+## Key facts
+
+- Name: Shreya Meshram
+- Role: UI/UX Tech Lead at Bizleap
+- Location: Nagpur, Maharashtra, India
+- Education: B.Tech, G.H. Raisoni University, Amravati (final year, graduating 2027)
+- Services: UI/UX design, frontend development (Next.js, React), SEO, website revamps
+- Skills: React, Next.js, JavaScript, Tailwind CSS, GSAP, Framer Motion, Lenis, Node.js, Express, PostgreSQL, Google Search Console, PageSpeed Insights
+- Website: https://shreyameshram.in
+- LinkedIn: https://www.linkedin.com/in/shreya-meshram28
+- GitHub: https://github.com/meshramshreya28
+- Email: meshramshreya28@gmail.com
+
+## Selected work
+
+- [Watch Inc](https://shreyameshram.in/work/watch-inc): launch website for natural stone watches
+- [ICW by SUKO](https://shreyameshram.in/work/suko): online store for women's workwear
+- [FORM6](https://shreyameshram.in/work/form6): online store for premium nutrition
+- Client websites include Rajwadi Rajputi Poshak, ASMA (Advait Stock Market Academy, top 3 on Google for "stock market classes in Nagpur") and Aiveeno.
+
+## Pages
+
+- [About](https://shreyameshram.in/about): background, way of working and skills
+- [Work](https://shreyameshram.in/work): projects
+- [Services](https://shreyameshram.in/services): UI/UX design, Next.js websites and SEO in Nagpur
+- [Blog](https://shreyameshram.in/blog): notes on design, code and search
